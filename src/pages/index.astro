@@ -5,10 +5,9 @@ import Rail from '../components/Rail.astro';
 import Logo from '../components/Logo.astro';
 import RoleIcon from '../components/RoleIcon.astro';
 import plates from '../assets/brand/plates.json';
+import { img } from '../lib/img';
 import { contact, sponsorMail, roles, support } from '../data/site';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const img = (name: string) => `${base}img/${name}`;
 const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
 const box = (b: { x: number; y: number; w: number; h: number }) =>
   `left:${pct(b.x)};top:${pct(b.y)};width:${pct(b.w)};height:${pct(b.h)}`;

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { img } from '../lib/img';
 
 interface Props {
   title: string;
@@ -22,14 +23,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(`${base}img/hero-plate.webp`, Astro.site)} />
+    <meta property="og:image" content={new URL(img('hero-plate.webp'), Astro.site)} />
     <meta property="og:locale" content="tr_TR" />
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <!-- one stylesheet per family: the Fontshare API trims later families to the first one's weight count -->
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500&display=swap" />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset={`${base}img/hero-plate-980.avif 980w, ${base}img/hero-plate.avif 1672w`} imagesizes="(max-aspect-ratio: 4/5) 290vw, 100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={`${img('hero-plate-980.avif')} 980w, ${img('hero-plate.avif')} 1672w`} imagesizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw" fetchpriority="high" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
