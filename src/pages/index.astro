@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Rail from '../components/Rail.astro';
+import Logo from '../components/Logo.astro';
+import RoleIcon from '../components/RoleIcon.astro';
+import plates from '../assets/brand/plates.json';
+import { contact, sponsorMail, roles, support } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const img = (name: string) => `${base}img/${name}`;
+const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
+const box = (b: { x: number; y: number; w: number; h: number }) =>
+  `left:${pct(b.x)};top:${pct(b.y)};width:${pct(b.w)};height:${pct(b.h)}`;
+
+// Rol görseli 1672 x 941 px
+const PW = 1672, PH = 941;
+const two = (n: number) => String(n).padStart(2, '0');
+---
+<Base
+  title="Alpagut İHA Takımı | Nilüfer Borsa İstanbul Fen Lisesi"
+  description="Alpagut, Nilüfer Borsa İstanbul Fen Lisesi'nin NİF AR-GE'ye bağlı sabit kanatlı İHA takımı. TEKNOFEST Liseler Arası İHA Yarışması'na hazırlanıyoruz."
+>
+  <Header />
+  <Rail />
+
+  <main id="icerik">
+    <!-- 1. Hero: the team's key visual, rebuilt in layers -->
+    <section id="ust" class="relative h-[100svh] min-h-[620px] overflow-hidden bg-mist max-md:h-auto max-md:min-h-0" aria-labelledby="hero-title">
+      <div class="hero-visual absolute inset-0 overflow-hidden max-md:relative max-md:mt-[64px] max-md:h-[min(93vw,600px)]">
+      <div class="plate" data-plate>
+        <picture>
+          <source type="image/avif" srcset={`${img('hero-plate-980.avif')} 980w, ${img('hero-plate.avif')} 1672w`} sizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw" />
+          <img
+            src={img('hero-plate.webp')}
+            srcset={`${img('hero-plate-980.webp')} 980w, ${img('hero-plate.webp')} 1672w`}
+            sizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw"
+            width="1672" height="941"
+            alt="Kanatlarını açmış bir kartal ve sisin içinden yükselen karlı dağ"
+            fetchpriority="high"
+            decoding="async"
+            data-plate-img
+          />
+        </picture>
+        <h1 id="hero-title" class="contents">
+          <span class="absolute text-cobalt" style={box(plates.hero.mark)} data-hero-mark>
+            <Logo part="mark" class="h-full w-full" />
+          </span>
+          <span class="absolute text-cobalt" style={box(plates.hero.word)} data-hero-word>
+            <Logo part="word" class="h-full w-full" title="Alpagut" />
+          </span>
+        </h1>
+      </div>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 px-[var(--gutter)] max-md:pointer-events-auto max-md:static max-md:flex max-md:flex-col max-md:items-center">
+        <a
+          href="#ekip"
+          class="pointer-events-auto absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center text-white max-md:static max-md:mt-3 max-md:h-16 max-md:translate-x-0 max-md:flex-col max-md:text-navy"
+          aria-label="Aşağı kaydır, ekibi tanıyın"
+          data-hero-chevron
+        >
+          <svg class="max-md:hidden" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 3 L15 13 L27 3 M3 12 L15 22 L27 12" />
+          </svg>
+          <svg class="md:hidden" width="22" height="58" viewBox="0 0 22 58" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M11 0 V18" opacity=".55" />
+            <rect x="2.5" y="22" width="17" height="30" rx="8.5" />
+            <path d="M11 29 V35" stroke-linecap="round" data-mouse-wheel />
+          </svg>
+        </a>
+
+        <div class="pointer-events-auto absolute left-[var(--gutter)] top-[47%] max-w-[22rem] -translate-y-1/2 text-navy max-md:static max-md:mt-6 max-md:max-w-[30rem] max-md:translate-y-0 max-md:pb-20 max-md:text-center" data-hero-side>
+          <p class="label !text-[0.8rem] !tracking-[0.5em] text-navy max-md:!text-[0.78rem]">
+            Birlikte<br />daha güçlüyüz
+          </p>
+          <span class="rule mt-5 w-24 max-md:mx-auto" data-intro="rule"></span>
+          <p class="mt-6 text-[0.95rem] leading-relaxed text-ink/85 max-md:mt-5 max-md:text-[1rem]">
+            Nilüfer Borsa İstanbul Fen Lisesi'nin sabit kanatlı İHA takımı. NİF AR-GE çatısı altında TEKNOFEST'e hazırlanıyoruz.
+          </p>
+          <a href="#destek" class="link mt-5 inline-block text-[0.95rem] font-medium text-cobalt max-md:text-[1rem]">Sponsor olun</a>
+        </div>
+      </div>
+      <span class="absolute bottom-0 left-0 h-px w-px" data-hero-sentinel></span>
+    </section>
+
+    <!-- 2. Takım rol dağılımı: the team's role visual, rebuilt -->
+    <section id="ekip" class="roles relative isolate overflow-hidden bg-[#dfe8f6]" aria-labelledby="ekip-title">
+      <picture>
+        <source type="image/avif" srcset={`${img('roles-plate-980.avif')} 980w, ${img('roles-plate.avif')} 1672w`} sizes="100vw" />
+        <img
+          src={img('roles-plate.webp')}
+          srcset={`${img('roles-plate-980.webp')} 980w, ${img('roles-plate.webp')} 1672w`}
+          sizes="100vw"
+          width="1672" height="941"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 -z-10 h-full w-full object-cover object-top"
+        />
+      </picture>
+
+      <div class="roles-wrap">
+        <div class="roles-stage">
+          <svg class="roles-lines" viewBox={`0 0 ${PW} ${PH}`} preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="fade-l" x1="334" x2="625" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1d3f86" stop-opacity=".85" />
+                <stop offset="1" stop-color="#1d3f86" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="fade-r" x1="1338" x2="1047" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1d3f86" stop-opacity=".85" />
+                <stop offset="1" stop-color="#1d3f86" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 199.6 H312.4 L317.2 204.6 H0 Z" fill="#0b3073" data-roles-line />
+            <path d="M318 201 L334 208.4 H625" fill="none" stroke="url(#fade-l)" stroke-width="1.7" data-roles-line />
+            <path d="M1672 199.6 H1359.6 L1354.8 204.6 H1672 Z" fill="#0b3073" data-roles-line />
+            <path d="M1354 201 L1338 208.4 H1047" fill="none" stroke="url(#fade-r)" stroke-width="1.7" data-roles-line />
+          </svg>
+
+          <div class="roles-head">
+            <div class="roles-heading">
+              <span class="roles-heading-rule" aria-hidden="true"></span>
+              <h2 id="ekip-title" class="roles-title"><span class="roles-title-sm">Takım</span> <span class="roles-title-lg">Rol dağılımı</span></h2>
+              <span class="roles-heading-rule" aria-hidden="true"></span>
+            </div>
+            <p class="roles-sub">Takımımızdaki 5 temel rol ve görevleri.</p>
+          </div>
+
+          <ol class="roles-grid">
+            {roles.map((r, i) => (
+              <li class="role-card" data-role-card>
+                <p class="role-num" aria-hidden="true"><span class="role-num-rule"></span>{two(i + 1)}<span class="role-num-rule is-right"></span></p>
+                <h3 class="role-title">{r.title}</h3>
+                <RoleIcon name={r.icon} class="role-icon" />
+                <p class="role-text">{r.text}</p>
+                <span class="role-bar" aria-hidden="true" data-role-bar></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Destek: dark sky field on wide screens, light sky on phones -->
+    <section id="destek" class="on-dark relative isolate overflow-hidden bg-abyss text-white max-md:bg-[#dfe8f6] max-md:text-navy" aria-labelledby="destek-title">
+      <picture class="max-md:hidden">
+        <source type="image/avif" srcset={`${img('sky-plate-980.avif')} 980w, ${img('sky-plate.avif')} 1672w`} sizes="100vw" />
+        <img
+          src={img('sky-plate.webp')}
+          srcset={`${img('sky-plate-980.webp')} 980w, ${img('sky-plate.webp')} 1672w`}
+          sizes="100vw"
+          width="1672" height="941"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%]"
+        />
+      </picture>
+      <img
+        src={img('roles-foot.webp')}
+        width="1672" height="156"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="sponsor-foot absolute bottom-0 left-1/2 -z-20 h-auto w-[180vw] max-w-none -translate-x-1/2 md:hidden"
+      />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(6_26_74/0.92)_0%,rgb(6_26_74/0.78)_38%,rgb(6_26_74/0.2)_70%,rgb(6_26_74/0)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(6_26_74/0.86)_0%,rgb(6_26_74/0.72)_55%,rgb(6_26_74/0.4)_100%)] max-md:hidden"></div>
+
+      <div class="grid min-h-[100svh] grid-cols-12 gap-x-[clamp(16px,2.4vw,40px)] px-[var(--gutter)] py-[clamp(96px,12vw,170px)] lg:pr-[calc(var(--gutter)+var(--rail-w))] max-md:min-h-0 max-md:pb-[44vw] max-md:pt-10">
+        <div class="col-span-12 lg:col-span-6 max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
+          <p class="flex w-full items-center gap-4 md:hidden" aria-hidden="true">
+            <span class="h-[1.5px] flex-1 bg-navy/80"></span>
+            <span class="display whitespace-nowrap text-[1.12rem] uppercase tracking-[0.18em] text-cobalt">Sponsor olun</span>
+            <span class="h-[1.5px] flex-1 bg-navy/80"></span>
+          </p>
+          <h2 id="destek-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1] max-md:mt-7 max-md:text-[1.75rem] max-md:leading-[1.15] max-md:text-navy">Uçağı birlikte kaldıralım</h2>
+          <p class="mt-8 max-w-[52ch] text-[1.08rem] leading-[1.7] text-white/90 max-md:mt-4 max-md:text-[1.05rem] max-md:text-ink">
+            İlk sezonumuzdayız; uçağın her parçası destekle alınacak. Sponsor olmak, malzeme ya da hizmet vermek isterseniz bize yazın. Desteğinizin nereye gideceğini birlikte planlayalım.
+          </p>
+
+          <ul class="mt-12 border-t border-white/25 max-md:order-2 max-md:mt-12 max-md:w-full max-md:border-navy/20 max-md:text-left">
+            {support.map((s) => (
+              <li class="grid grid-cols-[7rem_1fr] gap-6 border-b border-white/25 py-5 max-md:border-navy/20 max-sm:grid-cols-1 max-sm:gap-2">
+                <span class="label !text-[0.7rem] pt-1 text-white max-md:text-cobalt">{s.name}</span>
+                <span class="text-[1rem] leading-[1.6] text-white/85 max-md:text-ink">{s.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-12 flex flex-wrap items-center gap-4 max-md:order-1 max-md:mt-8 max-md:w-full max-md:flex-col max-md:gap-3">
+            <a href={sponsorMail} class="btn btn-light max-md:w-full max-md:justify-center max-md:rounded-2xl max-md:border-cobalt max-md:bg-cobalt max-md:text-white max-md:hover:bg-navy">
+              Sponsorluk için yazın
+              <svg class="md:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8 H13 M9 4 L13 8 L9 12" /></svg>
+            </a>
+            <button type="button" class="btn btn-ghost-dark max-md:w-full max-md:justify-center max-md:rounded-2xl max-md:border-navy/45 max-md:text-navy max-md:hover:bg-white/50" data-copy={contact.email}>
+              <span data-copy-label>E-postayı kopyala</span>
+            </button>
+          </div>
+          <p class="mt-6 text-[1rem] text-white/85 max-md:order-1 max-md:mt-5">
+            <a href={`mailto:${contact.email}`} class="link font-medium text-white max-md:text-cobalt">{contact.email}</a>
+          </p>
+          <p class="mt-1 h-6 text-[0.9rem] text-ice max-md:order-1 max-md:text-steel" role="status" aria-live="polite" data-copy-status></p>
+
+          <p class="mt-14 max-w-[52ch] border-l border-white/40 pl-5 text-[0.98rem] leading-[1.65] text-white/85 max-md:order-3 max-md:mt-10 max-md:border-navy/30 max-md:text-left max-md:text-ink">
+            Bağlı olduğumuz NİF AR-GE'nin Aurora Roket takımı, TEKNOFEST 2026 Roket Yarışması'nda 1.629 takım arasında Türkiye birincisi oldu. Aynı atölyeden çıkıyoruz.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/motion';
+  </script>
+</Base>

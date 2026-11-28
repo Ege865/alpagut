@@ -1,0 +1,30 @@
+---
+import Star from './Star.astro';
+import { nav } from '../data/site';
+---
+<nav
+  aria-label="Sayfa ilerlemesi"
+  class="pointer-events-none fixed right-[clamp(18px,2.6vw,44px)] top-1/2 z-40 hidden h-[44vh] -translate-y-1/2 text-navy lg:block"
+  data-rail
+>
+  <span class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current opacity-40"></span>
+  <ol class="relative h-full">
+    {nav.map((item, i) => (
+      <li class="absolute left-1/2 -translate-x-1/2" style={`top:${(i / (nav.length - 1)) * 100}%`}>
+        <a
+          href={item.href}
+          class="group pointer-events-auto relative -mt-3 flex h-6 w-6 items-center justify-center"
+          data-rail-link
+        >
+          <span class="block h-px w-2.5 bg-current opacity-60 transition-[width,opacity] duration-300 group-hover:w-4 group-hover:opacity-100 group-focus-visible:w-4"></span>
+          <span class="label pointer-events-none absolute right-8 whitespace-nowrap text-[0.68rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+            {item.label}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <span class="absolute left-1/2 top-0 -ml-[7px] -mt-[11px] text-cobalt" data-rail-star>
+    <Star />
+  </span>
+</nav>

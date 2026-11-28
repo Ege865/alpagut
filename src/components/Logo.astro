@@ -1,0 +1,46 @@
+---
+// Traced from the team's logo (scripts/prepare-assets.mjs).
+import logo from '../assets/brand/logo.json';
+
+interface Props {
+  part: 'mark' | 'word';
+  class?: string;
+  title?: string;
+  /** extra space between wordmark letters, in logo units */
+  tracking?: number;
+}
+const { part, class: cls, title, tracking = 0 } = Astro.props;
+const src = logo[part];
+
+// The wordmark is split into letters (counters stay with their letter) so
+// the intro can bring them in one by one.
+function letters(d: string) {
+  const subs = d.split(/(?=M )/).map((s) => s.trim()).filter(Boolean);
+  const boxes = subs.map((s) => {
+    const nums = s.match(/-?\d+(\.\d+)?/g)!.map(Number);
+    const xs = nums.filter((_, i) => i % 2 === 0);
+    return { s, min: Math.min(...xs), max: Math.max(...xs) };
+  });
+  const groups: { min: number; max: number; parts: string[] }[] = [];
+  for (const b of boxes.sort((a, z) => (z.max - z.min) - (a.max - a.min))) {
+    const host = groups.find((g) => b.min >= g.min - 1 && b.max <= g.max + 1);
+    if (host) host.parts.push(b.s);
+    else groups.push({ min: b.min, max: b.max, parts: [b.s] });
+  }
+  return groups.sort((a, z) => a.min - z.min).map((g) => g.parts.join(' '));
+}
+const paths = part === 'word' ? letters(src.d) : [src.d];
+const width = src.w + tracking * (paths.length - 1);
+---
+<svg
+  class={cls}
+  viewBox={`0 0 ${width} ${src.h}`}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  {paths.map((d, i) => (
+    <path d={d} fill="currentColor" fill-rule="evenodd" data-part={part} transform={tracking ? `translate(${i * tracking} 0)` : undefined} />
+  ))}
+</svg>

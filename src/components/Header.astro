@@ -1,0 +1,90 @@
+---
+import Logo from './Logo.astro';
+import { sponsorMail, nav } from '../data/site';
+---
+<header
+  id="site-header"
+  data-state="top"
+  class="group fixed inset-x-0 top-0 z-50 text-navy transition-[background-color,box-shadow] duration-500 data-[state=bar]:bg-mist/95 data-[state=bar]:shadow-[0_1px_0_rgb(11_42_111/0.12)] max-md:bg-mist/90 max-md:shadow-[0_1px_0_rgb(11_42_111/0.14)] max-md:backdrop-blur-md"
+>
+  <div class="flex h-[76px] items-center justify-between px-[var(--gutter)] transition-[height] duration-500 group-data-[state=bar]:h-[60px] max-md:!h-[64px]">
+    <a href="#ust" class="flex items-center gap-5 max-md:gap-3" aria-label="Alpagut, sayfa başı">
+      <Logo part="mark" class="h-7 w-auto text-cobalt opacity-0 transition-opacity duration-500 group-data-[state=bar]:opacity-100 max-md:h-9 max-md:opacity-100" />
+      <Logo part="word" tracking={110} class="h-[12px] w-auto text-cobalt md:hidden" />
+      <span class="label font-medium !tracking-[0.5em] text-navy max-md:hidden">Alpagut</span>
+      <span class="rule hidden w-[clamp(60px,12vw,190px)] lg:block" data-intro="rule"></span>
+    </a>
+
+    <nav aria-label="Bölümler" class="max-md:hidden">
+      <ul class="flex items-center gap-[clamp(14px,2vw,34px)]">
+        <li aria-hidden="true"><span class="rule w-8" data-intro="rule"></span></li>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="label relative py-2 !tracking-[0.32em] text-navy transition-colors hover:text-cobalt" data-nav>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li aria-hidden="true"><span class="rule w-8" data-intro="rule"></span></li>
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="-mr-2 inline-flex h-11 w-11 items-center justify-center text-navy md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span class="sr-only" data-menu-label>Menü</span>
+      <span class="relative block h-[18px] w-[26px]" aria-hidden="true" data-burger>
+        <span class="absolute left-0 top-0 block h-[2.5px] w-full rounded-full bg-current transition-transform duration-300"></span>
+        <span class="absolute left-0 top-1/2 block h-[2.5px] w-full -translate-y-1/2 rounded-full bg-current transition-opacity duration-300"></span>
+        <span class="absolute bottom-0 left-0 block h-[2.5px] w-full rounded-full bg-current transition-transform duration-300"></span>
+      </span>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 top-[64px] bottom-0 hidden flex-col justify-between bg-mist px-[var(--gutter)] pb-10 pt-8 md:hidden"
+    data-menu
+  >
+    <ul class="flex flex-col">
+      {nav.map((item) => (
+        <li class="border-b border-navy/15">
+          <a href={item.href} class="display block py-5 text-[1.6rem] text-navy" data-menu-link>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a href={sponsorMail} class="btn btn-solid justify-center">Sponsorluk için yazın</a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const hero = document.getElementById('ust');
+  if (hero) {
+    new IntersectionObserver(([e]) => {
+      header.dataset.state = e.isIntersecting ? 'top' : 'bar';
+    }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero.querySelector('[data-hero-sentinel]') ?? hero);
+  }
+
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const label = header.querySelector<HTMLElement>('[data-menu-label]')!;
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('hidden', !open);
+    menu.classList.toggle('flex', open);
+    label.textContent = open ? 'Menüyü kapat' : 'Menü';
+    toggle.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) header.dataset.state = 'bar';
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+  });
+</script>
