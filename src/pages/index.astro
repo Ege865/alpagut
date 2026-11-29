@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Rail from '../components/Rail.astro';
 import Logo from '../components/Logo.astro';
-import RoleIcon from '../components/RoleIcon.astro';
 import plates from '../assets/brand/plates.json';
 import { img } from '../lib/img';
 import { contact, sponsorMail, roles, support } from '../data/site';
@@ -12,8 +11,6 @@ const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
 const box = (b: { x: number; y: number; w: number; h: number }) =>
   `left:${pct(b.x)};top:${pct(b.y)};width:${pct(b.w)};height:${pct(b.h)}`;
 
-// Rol görseli 1672 x 941 px
-const PW = 1672, PH = 941;
 const two = (n: number) => String(n).padStart(2, '0');
 ---
 <Base
@@ -52,10 +49,11 @@ const two = (n: number) => String(n).padStart(2, '0');
       </div>
       </div>
 
+      <div class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 h-[22%] max-md:hidden" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 px-[var(--gutter)] max-md:pointer-events-auto max-md:static max-md:flex max-md:flex-col max-md:items-center">
         <a
           href="#ekip"
-          class="pointer-events-auto absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center text-white max-md:static max-md:mt-3 max-md:h-16 max-md:translate-x-0 max-md:flex-col max-md:text-navy"
+          class="pointer-events-auto absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center text-navy max-md:static max-md:mt-3 max-md:h-16 max-md:translate-x-0 max-md:flex-col max-md:text-navy"
           aria-label="Aşağı kaydır, ekibi tanıyın"
           data-hero-chevron
         >
@@ -83,131 +81,96 @@ const two = (n: number) => String(n).padStart(2, '0');
       <span class="absolute bottom-0 left-0 h-px w-px" data-hero-sentinel></span>
     </section>
 
-    <!-- 2. Takım rol dağılımı: the team's role visual, rebuilt -->
-    <section id="ekip" class="roles relative isolate overflow-hidden bg-[#dfe8f6]" aria-labelledby="ekip-title">
-      <picture>
-        <source type="image/avif" srcset={`${img('roles-plate-980.avif')} 980w, ${img('roles-plate.avif')} 1672w`} sizes="100vw" />
-        <img
-          src={img('roles-plate.webp')}
-          srcset={`${img('roles-plate-980.webp')} 980w, ${img('roles-plate.webp')} 1672w`}
-          sizes="100vw"
-          width="1672" height="941"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 -z-10 h-full w-full object-cover object-top"
-        />
-      </picture>
+    <!-- 2–3. One sky for the roles and the sponsor call: the background stays,
+         the content moves over it, so there is no cut between the two -->
+    <div id="gok" class="gok relative isolate">
+      <div class="gok-sky sticky top-0 -z-10 h-[100svh] overflow-hidden" aria-hidden="true">
+        <div class="gok-pan absolute inset-x-0 top-0 h-[130%]" data-sky-pan>
+          <picture>
+            <source type="image/avif" srcset={`${img('sky-plate-980.avif')} 980w, ${img('sky-plate.avif')} 1672w`} sizes="(max-width: 767px) 230vw, 130vw" />
+            <img
+              src={img('sky-plate.webp')}
+              srcset={`${img('sky-plate-980.webp')} 980w, ${img('sky-plate.webp')} 1672w`}
+              sizes="(max-width: 767px) 230vw, 130vw"
+              width="1672" height="941"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-[55%_30%]"
+            />
+          </picture>
+        </div>
+        <div class="gok-scrim absolute inset-0"></div>
+      </div>
+      <div class="gok-fade pointer-events-none absolute inset-x-0 top-0 z-0" aria-hidden="true"></div>
 
-      <div class="roles-wrap">
-        <div class="roles-stage">
-          <svg class="roles-lines" viewBox={`0 0 ${PW} ${PH}`} preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="fade-l" x1="334" x2="625" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1d3f86" stop-opacity=".85" />
-                <stop offset="1" stop-color="#1d3f86" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="fade-r" x1="1338" x2="1047" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1d3f86" stop-opacity=".85" />
-                <stop offset="1" stop-color="#1d3f86" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M0 199.6 H312.4 L317.2 204.6 H0 Z" fill="#0b3073" data-roles-line />
-            <path d="M318 201 L334 208.4 H625" fill="none" stroke="url(#fade-l)" stroke-width="1.7" data-roles-line />
-            <path d="M1672 199.6 H1359.6 L1354.8 204.6 H1672 Z" fill="#0b3073" data-roles-line />
-            <path d="M1354 201 L1338 208.4 H1047" fill="none" stroke="url(#fade-r)" stroke-width="1.7" data-roles-line />
-          </svg>
+      <div class="relative z-10 -mt-[100svh]">
+        <!-- 2. Takım rol dağılımı -->
+        <section id="ekip" class="on-dark relative px-[var(--gutter)] pb-[clamp(96px,12vw,170px)] pt-[max(34svh,240px)] text-white lg:pr-[calc(var(--gutter)+var(--rail-w))]" aria-labelledby="ekip-title">
+          <div class="max-w-[60rem]">
+            <h2 id="ekip-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1]" data-split-title>Takım<br />rol dağılımı</h2>
+            <p class="mt-7 max-w-[46ch] text-[1.08rem] leading-[1.7] text-white/90" data-fade>
+              Takımımızdaki 5 temel rol ve görevleri. Uçağı baştan sona kendimiz tasarlıyor, üretiyor ve uçuruyoruz.
+            </p>
 
-          <div class="roles-head">
-            <div class="roles-heading">
-              <span class="roles-heading-rule" aria-hidden="true"></span>
-              <h2 id="ekip-title" class="roles-title"><span class="roles-title-sm">Takım</span> <span class="roles-title-lg">Rol dağılımı</span></h2>
-              <span class="roles-heading-rule" aria-hidden="true"></span>
+            <ol class="mt-14 border-t border-white/25" data-role-list>
+              {roles.map((r, i) => (
+                <li class="role-row relative grid grid-cols-[3.2rem_1fr] gap-x-4 py-7 md:grid-cols-[4.5rem_14rem_1fr] md:gap-x-8" data-role-row>
+                  <span class="display text-[1.35rem] leading-[1.35] text-ice tabular-nums" aria-hidden="true">{two(i + 1)}</span>
+                  <h3 class="text-[1.22rem] font-semibold leading-snug">{r.title}</h3>
+                  <p class="col-start-2 mt-2 max-w-[52ch] text-[1.02rem] leading-[1.65] text-white/85 md:col-start-3 md:mt-0">{r.text}</p>
+                  <span class="role-rule absolute inset-x-0 bottom-0 h-px bg-white/25" aria-hidden="true" data-role-rule></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <!-- 3. Destek -->
+        <section id="destek" class="on-dark relative text-white" aria-labelledby="destek-title">
+          <div class="grid min-h-[100svh] grid-cols-12 gap-x-[clamp(16px,2.4vw,40px)] px-[var(--gutter)] pb-[clamp(110px,14vw,190px)] pt-[clamp(72px,10vw,150px)] lg:pr-[calc(var(--gutter)+var(--rail-w))] max-md:min-h-0 max-md:pb-[42vw]">
+            <div class="col-span-12 lg:col-span-6 max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
+              <p class="flex w-full items-center gap-4 md:hidden" aria-hidden="true">
+                <span class="h-[1.5px] flex-1 bg-white/60"></span>
+                <span class="display whitespace-nowrap text-[1.12rem] uppercase tracking-[0.18em] text-ice">Sponsor olun</span>
+                <span class="h-[1.5px] flex-1 bg-white/60"></span>
+              </p>
+              <h2 id="destek-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1] max-md:mt-7 max-md:text-[1.75rem] max-md:leading-[1.15]" data-split-title>Uçağı birlikte kaldıralım</h2>
+              <p class="mt-8 max-w-[52ch] text-[1.08rem] leading-[1.7] text-white/90 max-md:mt-4 max-md:text-[1.05rem]" data-fade>
+                İlk sezonumuzdayız; uçağın her parçası destekle alınacak. Sponsor olmak, malzeme ya da hizmet vermek isterseniz bize yazın. Desteğinizin nereye gideceğini birlikte planlayalım.
+              </p>
+
+              <ul class="mt-12 border-t border-white/25 max-md:order-2 max-md:w-full max-md:text-left">
+                {support.map((s) => (
+                  <li class="grid grid-cols-[7rem_1fr] gap-6 border-b border-white/25 py-5 max-sm:grid-cols-1 max-sm:gap-2">
+                    <span class="label !text-[0.7rem] pt-1 text-white">{s.name}</span>
+                    <span class="text-[1rem] leading-[1.6] text-white/85">{s.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-12 flex flex-wrap items-center gap-4 max-md:order-1 max-md:mt-8 max-md:w-full max-md:flex-col max-md:gap-3" data-fade>
+                <a href={sponsorMail} class="btn btn-light max-md:w-full max-md:justify-center max-md:rounded-2xl">
+                  Sponsorluk için yazın
+                  <svg class="md:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8 H13 M9 4 L13 8 L9 12" /></svg>
+                </a>
+                <button type="button" class="btn btn-ghost-dark max-md:w-full max-md:justify-center max-md:rounded-2xl" data-copy={contact.email}>
+                  <span data-copy-label>E-postayı kopyala</span>
+                </button>
+              </div>
+              <p class="mt-6 text-[1rem] text-white/85 max-md:order-1 max-md:mt-5">
+                <a href={`mailto:${contact.email}`} class="link font-medium text-white">{contact.email}</a>
+              </p>
+              <p class="mt-1 h-6 text-[0.9rem] text-ice max-md:order-1" role="status" aria-live="polite" data-copy-status></p>
+
+              <p class="mt-14 max-w-[52ch] border-l border-white/40 pl-5 text-[0.98rem] leading-[1.65] text-white/85 max-md:order-3 max-md:mt-10 max-md:text-left">
+                Bağlı olduğumuz NİF AR-GE'nin Aurora Roket takımı, TEKNOFEST 2026 Roket Yarışması'nda 1.629 takım arasında Türkiye birincisi oldu. Aynı atölyeden çıkıyoruz.
+              </p>
             </div>
-            <p class="roles-sub">Takımımızdaki 5 temel rol ve görevleri.</p>
           </div>
-
-          <ol class="roles-grid">
-            {roles.map((r, i) => (
-              <li class="role-card" data-role-card>
-                <p class="role-num" aria-hidden="true"><span class="role-num-rule"></span>{two(i + 1)}<span class="role-num-rule is-right"></span></p>
-                <h3 class="role-title">{r.title}</h3>
-                <RoleIcon name={r.icon} class="role-icon" />
-                <p class="role-text">{r.text}</p>
-                <span class="role-bar" aria-hidden="true" data-role-bar></span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        </section>
       </div>
-    </section>
-
-    <!-- 3. Destek: dark sky field on wide screens, light sky on phones -->
-    <section id="destek" class="on-dark relative isolate overflow-hidden bg-abyss text-white max-md:bg-[#dfe8f6] max-md:text-navy" aria-labelledby="destek-title">
-      <picture class="max-md:hidden">
-        <source type="image/avif" srcset={`${img('sky-plate-980.avif')} 980w, ${img('sky-plate.avif')} 1672w`} sizes="100vw" />
-        <img
-          src={img('sky-plate.webp')}
-          srcset={`${img('sky-plate-980.webp')} 980w, ${img('sky-plate.webp')} 1672w`}
-          sizes="100vw"
-          width="1672" height="941"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%]"
-        />
-      </picture>
-      <img
-        src={img('roles-foot.webp')}
-        width="1672" height="156"
-        alt=""
-        loading="lazy"
-        decoding="async"
-        class="sponsor-foot absolute bottom-0 left-1/2 -z-20 h-auto w-[180vw] max-w-none -translate-x-1/2 md:hidden"
-      />
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(6_26_74/0.92)_0%,rgb(6_26_74/0.78)_38%,rgb(6_26_74/0.2)_70%,rgb(6_26_74/0)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(6_26_74/0.86)_0%,rgb(6_26_74/0.72)_55%,rgb(6_26_74/0.4)_100%)] max-md:hidden"></div>
-
-      <div class="grid min-h-[100svh] grid-cols-12 gap-x-[clamp(16px,2.4vw,40px)] px-[var(--gutter)] py-[clamp(96px,12vw,170px)] lg:pr-[calc(var(--gutter)+var(--rail-w))] max-md:min-h-0 max-md:pb-[44vw] max-md:pt-10">
-        <div class="col-span-12 lg:col-span-6 max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
-          <p class="flex w-full items-center gap-4 md:hidden" aria-hidden="true">
-            <span class="h-[1.5px] flex-1 bg-navy/80"></span>
-            <span class="display whitespace-nowrap text-[1.12rem] uppercase tracking-[0.18em] text-cobalt">Sponsor olun</span>
-            <span class="h-[1.5px] flex-1 bg-navy/80"></span>
-          </p>
-          <h2 id="destek-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1] max-md:mt-7 max-md:text-[1.75rem] max-md:leading-[1.15] max-md:text-navy">Uçağı birlikte kaldıralım</h2>
-          <p class="mt-8 max-w-[52ch] text-[1.08rem] leading-[1.7] text-white/90 max-md:mt-4 max-md:text-[1.05rem] max-md:text-ink">
-            İlk sezonumuzdayız; uçağın her parçası destekle alınacak. Sponsor olmak, malzeme ya da hizmet vermek isterseniz bize yazın. Desteğinizin nereye gideceğini birlikte planlayalım.
-          </p>
-
-          <ul class="mt-12 border-t border-white/25 max-md:order-2 max-md:mt-12 max-md:w-full max-md:border-navy/20 max-md:text-left">
-            {support.map((s) => (
-              <li class="grid grid-cols-[7rem_1fr] gap-6 border-b border-white/25 py-5 max-md:border-navy/20 max-sm:grid-cols-1 max-sm:gap-2">
-                <span class="label !text-[0.7rem] pt-1 text-white max-md:text-cobalt">{s.name}</span>
-                <span class="text-[1rem] leading-[1.6] text-white/85 max-md:text-ink">{s.text}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-12 flex flex-wrap items-center gap-4 max-md:order-1 max-md:mt-8 max-md:w-full max-md:flex-col max-md:gap-3">
-            <a href={sponsorMail} class="btn btn-light max-md:w-full max-md:justify-center max-md:rounded-2xl max-md:border-cobalt max-md:bg-cobalt max-md:text-white max-md:hover:bg-navy">
-              Sponsorluk için yazın
-              <svg class="md:hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8 H13 M9 4 L13 8 L9 12" /></svg>
-            </a>
-            <button type="button" class="btn btn-ghost-dark max-md:w-full max-md:justify-center max-md:rounded-2xl max-md:border-navy/45 max-md:text-navy max-md:hover:bg-white/50" data-copy={contact.email}>
-              <span data-copy-label>E-postayı kopyala</span>
-            </button>
-          </div>
-          <p class="mt-6 text-[1rem] text-white/85 max-md:order-1 max-md:mt-5">
-            <a href={`mailto:${contact.email}`} class="link font-medium text-white max-md:text-cobalt">{contact.email}</a>
-          </p>
-          <p class="mt-1 h-6 text-[0.9rem] text-ice max-md:order-1 max-md:text-steel" role="status" aria-live="polite" data-copy-status></p>
-
-          <p class="mt-14 max-w-[52ch] border-l border-white/40 pl-5 text-[0.98rem] leading-[1.65] text-white/85 max-md:order-3 max-md:mt-10 max-md:border-navy/30 max-md:text-left max-md:text-ink">
-            Bağlı olduğumuz NİF AR-GE'nin Aurora Roket takımı, TEKNOFEST 2026 Roket Yarışması'nda 1.629 takım arasında Türkiye birincisi oldu. Aynı atölyeden çıkıyoruz.
-          </p>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <script>

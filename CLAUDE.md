@@ -14,6 +14,6 @@
 ## Değişmeyecek kararlar
 
 - Uçağın teknik ölçüleri sitede yayınlanmaz.
-- Sayfa yalnızca üç bölüm: hero, rol dağılımı (kullanıcının görseline birebir), sponsorluk. Uydurma isim, sonuç veya sponsor yazılmaz.
+- Sayfa yalnızca üç bölüm: hero, rol dağılımı (gökyüzü görseli üzerinde metin, kart yok), sponsorluk. Rol ve sponsorluk aynı yapışık gökyüzünü paylaşır; Lenis ile yumuşak kaydırma. Uydurma isim, sonuç veya sponsor yazılmaz.
 - İletişim: alpagutiha@gmail.com
 - Renkler beyaz, kobalt (#003CB3), lacivert. Hero, takımın kartal ve dağ görselidir.

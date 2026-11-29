@@ -177,20 +177,4 @@ const skyBoxes = await cleanPlate('sky.webp', [
   { id: 'word', rect: [590, 550, 1080, 605], test: (r, g, b) => b - r > 70 && lum(r, g, b) < 120 },
 ], 'sky-plate');
 
-const rolesBoxes = await cleanPlate('roles.webp', [
-  { id: 'mark', rect: [700, 55, 965, 292], test: saturatedBlue },
-  { rect: [700, 55, 965, 292], test: logoEdge },
-  { id: 'word', rect: [590, 278, 1080, 334], test: (r, g, b) => b - r > 35 && lum(r, g, b) < 225 },
-  // rules: thick segment, slanted step, thin fading line (mirrored right)
-  { rect: [0, 198, 336, 210], test: (r, g, b) => lum(r, g, b) < 185 },
-  { rect: [312, 202, 640, 211], test: (r, g, b) => lum(r, g, b) < 233 },
-  { rect: [1335, 198, 1671, 210], test: (r, g, b) => lum(r, g, b) < 185 },
-  { rect: [1030, 202, 1360, 211], test: (r, g, b) => lum(r, g, b) < 233 },
-  // cards: each card's own rectangle, so the gaps keep the real sky
-  ...[[59, 353], [375, 668], [689, 982], [1004, 1298], [1321, 1613]].map(([x0, x1]) => ({ rect: [x0, 391, x1, 781], band: true, blur: 30 })),
-], 'roles-plate');
-
-// mountain foot of the role visual, used under the phone sponsor section
-await sharp(`${PUB}/roles-plate.webp`).extract({ left: 0, top: 785, width: 1672, height: 156 }).webp({ quality: 82 }).toFile(`${PUB}/roles-foot.webp`);
-
-await writeFile(`${OUT}/plates.json`, JSON.stringify({ hero: heroBoxes, sky: skyBoxes, roles: rolesBoxes }, null, 2));
+await writeFile(`${OUT}/plates.json`, JSON.stringify({ hero: heroBoxes, sky: skyBoxes }, null, 2));

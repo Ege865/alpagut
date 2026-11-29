@@ -11,7 +11,7 @@ Site http://localhost:4321 adresinde açılır.
 
 ## Metinleri değiştirmek
 
-Bütün yazılar `src/data/site.ts` dosyasında: rol dağılımı kartları (`roles`), sponsorluk maddeleri (`support`) ve iletişim e-postası. Bir kartın ikonu `icon` alanından seçilir: `compass`, `gear`, `chip`, `code`, `gamepad`.
+Bütün yazılar `src/data/site.ts` dosyasında: rol dağılımı (`roles`), sponsorluk maddeleri (`support`) ve iletişim e-postası.
 
 ## Yeni görsel
 

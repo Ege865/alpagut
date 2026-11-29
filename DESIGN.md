@@ -26,14 +26,14 @@ Type: Panchang 500 (wide display, headings and big values), General Sans 400/500
 - **Buttons** (`.btn`): square corners, 1px border, 48px min height. `btn-solid` on light, `btn-light` / `btn-ghost-dark` on dark.
 - **Plates**: duotone photos with their baked logos removed (`npm run assets`); the logo is a live SVG on top, positioned in plate percentages so it stays pinned to the art.
 
-## Rol dağılımı (birebir görsel)
+## Rol dağılımı ve sponsorluk: tek gökyüzü
 
-`#ekip` bölümü takımın rol görselini (src/assets/raw/roles.webp) yeniden kurar. 1280px ve üstünde sahne görselin kendi ölçüsünü kullanır: `1cqw = 16.72px` (1672px genişlik), kartlar 288px, aralık 27px, üst 394px, köşe 24px; ince çizgiler görseldeki gibi kalın parça + eğik basamak + solan ince çizgi. 1280px altında logo üstte, kartlar 3+2, mobilde tek sütun akar. Kartların numarası, ikonu ve alt çubuğu kullanıcının görselinden geldiği için bilinçli olarak korunur.
+İki bölüm aynı gökyüzü görselini (sky-plate) paylaşır: görsel ekrana yapışık (sticky) durur, metin üzerinden akar, aralarında kesim olmaz. Kaydırdıkça görsel anka silüetinden dağa doğru yavaşça kayar. Rol dağılımı kartsız, metin listesidir: numara, rol, açıklama ve aralarında ince beyaz çizgi. Okunabilirlik için soldan lacivert bir perde (scrim) vardır.
 
 ## Motion (src/scripts/motion.ts)
 
-One intro timeline in the hero (plate settles, mark turns in, wordmark letters rise, rules draw). The right rail star follows the reader. In the role section the rules and card bars draw in once. Everything is off under `prefers-reduced-motion`; content is visible without JavaScript.
+Hero'da tek açılış zaman çizelgesi. Lenis ile yumuşak kaydırma (dokunmatikte telefonun kendi kaydırması). Hero'dan çıkarken görsel yavaş kalır, yazı yukarı süzülerek kaybolur, alttaki sis gökyüzüne bağlanır. Başlıklar maskeli satırlar hâlinde yükselir, rol satırlarında çizgi çizilir sonra metin yerleşir. `prefers-reduced-motion` açıkken bunların hepsi kapalıdır; içerik JavaScript olmadan da görünür.
 
 ## Layout rhythm
 
-Hero (eagle plate) → role cards (light sky plate) → sponsor field (dark sky plate). No footer: the sponsor section carries the contact.
+Hero (eagle plate) → mist → one shared sky for roles and sponsor. No footer: the sponsor section carries the contact.

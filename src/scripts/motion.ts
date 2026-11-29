@@ -1,7 +1,10 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -59,10 +62,10 @@ mm.add(
   {
     motion: '(prefers-reduced-motion: no-preference)',
     still: '(prefers-reduced-motion: reduce)',
-    wide: '(min-width: 1024px)',
+    wide: '(min-width: 768px)',
   },
   (ctx) => {
-    const { motion } = ctx.conditions as { motion: boolean; still: boolean; wide: boolean };
+    const { motion, wide } = ctx.conditions as { motion: boolean; still: boolean; wide: boolean };
 
     // rail
     if (rail && railStar) {
@@ -80,6 +83,18 @@ mm.add(
 
     if (!motion) return;
 
+    // Smooth scrolling: wheel and trackpad glide instead of stepping section by section.
+    // Touch keeps the phone's own scrolling.
+    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    // pause while the phone menu is open, however it gets closed
+    const toggle = $('[data-menu-toggle]');
+    const menuWatch = new MutationObserver(() => (toggle?.getAttribute('aria-expanded') === 'true' ? lenis.stop() : lenis.start()));
+    if (toggle) menuWatch.observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+
     // Intro: one orchestrated moment, the emblem settling into its sky
     const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     intro
@@ -92,22 +107,52 @@ mm.add(
       .from('#site-header nav a, #site-header [data-menu-toggle]', { opacity: 0, y: -8, stagger: 0.05, duration: 0.9 }, 1.1)
       .from('[data-hero-chevron]', { opacity: 0, y: -10, duration: 1 }, 1.4);
 
-    // Role cards: the visual's rules and card bars draw in once
-    gsap.from('[data-roles-line]', {
-      scaleX: 0,
-      transformOrigin: (i: number) => (i < 2 ? '0% 50%' : '100% 50%'),
-      duration: 1.4,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '#ekip', start: 'top 70%', once: true },
+    // Leaving the hero: the art sinks slower than the page and its text lifts away,
+    // so the hero dissolves into the mist instead of sliding off like a slide
+    if (wide) {
+      const leave = { trigger: '#ust', start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.hero-visual', { yPercent: 14, ease: 'none', scrollTrigger: leave });
+      gsap.to('[data-hero-side], [data-hero-chevron]', { y: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { ...leave, end: '55% top' } });
+    }
+
+    // The sky pans slowly from the phoenix down toward the mountain while the
+    // roles and the sponsor call pass over it
+    gsap.fromTo('[data-sky-pan]', { yPercent: 0 }, {
+      yPercent: -23,
+      ease: 'none',
+      scrollTrigger: { trigger: '#gok', start: 'top top', end: 'bottom bottom', scrub: true },
     });
-    gsap.from('[data-role-bar]', {
-      scaleX: 0,
-      duration: 1,
-      stagger: 0.08,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '[data-role-bar]', start: 'top 92%', once: true },
+
+    // Headings rise line by line out of a mask
+    $$('[data-split-title]').forEach((el) => {
+      const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
+      gsap.from(split.lines, {
+        yPercent: 105,
+        duration: 1.2,
+        stagger: 0.1,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+      });
     });
+
+    $$('[data-fade]').forEach((el) => {
+      gsap.from(el, { autoAlpha: 0, y: 18, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+
+    // Role rows: each rule draws, then its words settle in
+    $$('[data-role-row]').forEach((row) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 86%', once: true } });
+      tl.from($('[data-role-rule]', row), { scaleX: 0, transformOrigin: '0% 50%', duration: 1.1, ease: 'expo.out' }, 0)
+        .from(row.querySelectorAll(':scope > :not([data-role-rule])'), { autoAlpha: 0, x: -14, stagger: 0.07, duration: 0.9, ease: 'expo.out' }, 0.12);
+    });
+
+    return () => {
+      gsap.ticker.remove(tick);
+      menuWatch.disconnect();
+      lenis.destroy();
+    };
   },
 );
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
