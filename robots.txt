@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ege865.github.io/alpagut/sitemap.xml
