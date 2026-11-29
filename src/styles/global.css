@@ -157,10 +157,10 @@ a.link:hover { text-decoration-color: currentColor; }
     linear-gradient(180deg, rgb(6 26 74 / 0.25), rgb(6 26 74 / 0) 40%);
 }
 /* mist rolling off the hero into the sky */
-.gok-fade { height: max(30svh, 200px); background: linear-gradient(180deg, var(--color-mist) 0%, rgb(244 246 249 / 0.72) 32%, rgb(244 246 249 / 0) 100%); }
+.gok-fade { top: -1px; height: max(30svh, 200px); background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-mist) 12%, rgb(244 246 249 / 0.7) 42%, rgb(244 246 249 / 0) 100%); }
 .hero-fog { background: linear-gradient(180deg, rgb(244 246 249 / 0) 0%, rgb(244 246 249 / 0.55) 60%, var(--color-mist) 100%); }
 
 @media (max-width: 767.98px) {
   .gok-scrim { background: linear-gradient(180deg, rgb(8 34 96 / 0.74) 0%, rgb(8 34 96 / 0.62) 60%, rgb(6 26 74 / 0.5) 100%); }
-  .gok-fade { height: 200px; }
+  .gok-fade { height: 240px; }
 }
