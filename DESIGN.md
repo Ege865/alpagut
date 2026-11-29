@@ -36,4 +36,4 @@ Hero'da tek açılış zaman çizelgesi. Lenis ile yumuşak kaydırma (dokunmati
 
 ## Layout rhythm
 
-Hero (eagle plate) → mist → one shared sky for roles and sponsor. No footer: the sponsor section carries the contact.
+Hero (eagle plate) → mist → one shared sky for hakkımızda, roles and sponsor. No footer: the sponsor section carries the contact.

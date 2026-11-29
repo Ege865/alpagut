@@ -5,7 +5,7 @@ import Rail from '../components/Rail.astro';
 import Logo from '../components/Logo.astro';
 import plates from '../assets/brand/plates.json';
 import { img } from '../lib/img';
-import { contact, sponsorMail, roles, support } from '../data/site';
+import { contact, sponsorMail, about, roles, support } from '../data/site';
 
 const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
 const box = (b: { x: number; y: number; w: number; h: number }) =>
@@ -52,9 +52,9 @@ const two = (n: number) => String(n).padStart(2, '0');
       <div class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 h-[22%] max-md:hidden" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 px-[var(--gutter)] max-md:pointer-events-auto max-md:static">
         <a
-          href="#ekip"
+          href="#hakkimizda"
           class="pointer-events-auto absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center text-navy max-md:hidden"
-          aria-label="Aşağı kaydır, ekibi tanıyın"
+          aria-label="Aşağı kaydır, bizi tanıyın"
           data-hero-chevron
         >
           <svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -72,7 +72,7 @@ const two = (n: number) => String(n).padStart(2, '0');
           </p>
           <div class="mt-5 max-md:mt-8 max-md:grid max-md:grid-cols-2 max-md:gap-3">
             <a href="#destek" class="link inline-block text-[0.95rem] font-medium text-cobalt max-md:flex max-md:min-h-12 max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:bg-cobalt max-md:px-4 max-md:text-[1rem] max-md:text-white max-md:no-underline">Sponsor olun</a>
-            <a href="#ekip" class="hidden max-md:flex max-md:min-h-12 max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:border max-md:border-navy/35 max-md:px-4 max-md:text-[1rem] max-md:font-medium max-md:text-navy">Ekibi tanıyın</a>
+            <a href="#hakkimizda" class="hidden max-md:flex max-md:min-h-12 max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:border max-md:border-navy/35 max-md:px-4 max-md:text-[1rem] max-md:font-medium max-md:text-navy">Bizi tanıyın</a>
           </div>
         </div>
       </div>
@@ -103,8 +103,34 @@ const two = (n: number) => String(n).padStart(2, '0');
       <div class="gok-fade pointer-events-none absolute inset-x-0 top-0 z-0" aria-hidden="true"></div>
 
       <div class="relative z-10 -mt-[100svh]">
-        <!-- 2. Takım rol dağılımı -->
-        <section id="ekip" class="on-dark relative px-[var(--gutter)] pb-[clamp(96px,12vw,170px)] pt-[max(34svh,240px)] text-white lg:pr-[calc(var(--gutter)+var(--rail-w))]" aria-labelledby="ekip-title">
+        <!-- 2. Hakkımızda -->
+        <section id="hakkimizda" class="on-dark relative px-[var(--gutter)] pb-[clamp(72px,9vw,130px)] pt-[max(34svh,240px)] text-white lg:pr-[calc(var(--gutter)+var(--rail-w))]" aria-labelledby="hakkimizda-title">
+          <div class="max-w-[60rem]">
+            <h2 id="hakkimizda-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1]" data-split-title>Hakkımızda</h2>
+            <p class="mt-7 max-w-[48ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-[1.6] text-white" data-fade>{about.intro}</p>
+
+            <div class="mt-14 grid gap-x-10 gap-y-6 border-t border-white/25 pt-8 md:grid-cols-[14rem_1fr]" data-fade>
+              <h3 class="text-[1.22rem] font-semibold leading-snug">NİF AR-GE</h3>
+              <div class="max-w-[52ch] text-[1.02rem] leading-[1.65] text-white/85">
+                <p>{about.unit}</p>
+                <p class="mt-4">{about.aurora}</p>
+              </div>
+            </div>
+
+            <ol class="mt-10 grid border-t border-white/25 sm:grid-cols-3 md:ml-[calc(14rem+2.5rem)]" aria-label="Aurora Roket takımının yolu">
+              {about.road.map((r, i) => (
+                <li class:list={['py-5 sm:pr-6', i > 0 && 'max-sm:border-t max-sm:border-white/15 sm:border-l sm:border-white/15 sm:pl-6']} data-fade>
+                  <span class="display block text-[1.35rem] text-ice tabular-nums">{r.year}</span>
+                  <span class="mt-2 block text-[0.98rem] leading-[1.5] text-white/85">{r.text}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-8 text-[1.1rem] font-medium text-white md:ml-[calc(14rem+2.5rem)]" data-fade>{about.close}</p>
+          </div>
+        </section>
+
+        <!-- 3. Takım rol dağılımı -->
+        <section id="ekip" class="on-dark relative px-[var(--gutter)] pb-[clamp(96px,12vw,170px)] pt-[clamp(48px,6vw,96px)] text-white lg:pr-[calc(var(--gutter)+var(--rail-w))]" aria-labelledby="ekip-title">
           <div class="max-w-[60rem]">
             <h2 id="ekip-title" class="display text-[clamp(2.3rem,5.4vw,5rem)] leading-[1]" data-split-title>Takım<br />rol dağılımı</h2>
             <p class="mt-7 max-w-[46ch] text-[1.08rem] leading-[1.7] text-white/90" data-fade>
@@ -124,7 +150,7 @@ const two = (n: number) => String(n).padStart(2, '0');
           </div>
         </section>
 
-        <!-- 3. Destek -->
+        <!-- 4. Destek -->
         <section id="destek" class="on-dark relative text-white" aria-labelledby="destek-title">
           <div class="grid min-h-[100svh] grid-cols-12 gap-x-[clamp(16px,2.4vw,40px)] px-[var(--gutter)] pb-[clamp(110px,14vw,190px)] pt-[clamp(72px,10vw,150px)] lg:pr-[calc(var(--gutter)+var(--rail-w))] max-md:min-h-0 max-md:pb-[42vw]">
             <div class="col-span-12 lg:col-span-6 max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
@@ -161,9 +187,6 @@ const two = (n: number) => String(n).padStart(2, '0');
               </p>
               <p class="mt-1 h-6 text-[0.9rem] text-ice max-md:order-1" role="status" aria-live="polite" data-copy-status></p>
 
-              <p class="mt-14 max-w-[52ch] border-l border-white/40 pl-5 text-[0.98rem] leading-[1.65] text-white/85 max-md:order-3 max-md:mt-10 max-md:text-left">
-                Bağlı olduğumuz NİF AR-GE'nin Aurora Roket takımı, TEKNOFEST 2026 Roket Yarışması'nda 1.629 takım arasında Türkiye birincisi oldu. Aynı atölyeden çıkıyoruz.
-              </p>
             </div>
           </div>
         </section>

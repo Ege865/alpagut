@@ -6,11 +6,28 @@ export const contact = {
 };
 
 export const nav = [
+  { href: '#hakkimizda', label: 'Hakkımızda' },
   { href: '#ekip', label: 'Ekip' },
   { href: '#destek', label: 'Sponsorluk' },
 ];
 
 export const sponsorMail = `mailto:${contact.email}?subject=${encodeURIComponent('Alpagut İHA sponsorluk')}`;
+
+// Hakkımızda (kaynak: DHA, 30 Ekim 2026; okul bilgisi)
+export const about = {
+  intro:
+    "Nilüfer Borsa İstanbul Fen Lisesi öğrencileriyiz. Okulumuzun Ar-Ge birimi NİF AR-GE'ye bağlı çalışıyoruz. 2026–2027 ilk sezonumuz; TEKNOFEST Liseler Arası İHA Yarışması'na sabit kanat kategorisinde katılıyoruz.",
+  unit:
+    "Okul müdürümüz Mustafa Ersoy'un kurduğu NİF AR-GE; roket, su altı aracı, İHA, ekolojik okul ve TÜBİTAK projelerini tek çatı altında topluyor.",
+  aurora:
+    'Birimin Aurora Roket takımı TEKNOFEST 2026 Roket Yarışması’nda 1.629 takım arasında Türkiye birincisi oldu. Semrük roketi 3.350 metreye çıktı.',
+  road: [
+    { year: '2024', text: 'Aurora ilk yarışmasında 8. oldu' },
+    { year: '2025', text: 'Roket uçuşta düştü' },
+    { year: '2026', text: 'Türkiye birincisi' },
+  ],
+  close: 'Biz de ilk yılımızdayız.',
+};
 
 // Takım rol dağılımı
 export const roles = [
