@@ -1,0 +1,20 @@
+---
+// Künye: 5651 sayılı Kanun gereği içerik sağlayıcının tanıtıcı bilgileri ve
+// gizlilik metnine bağlantı. Kısa tutuldu; tasarımın son satırı.
+import { contact } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<footer class="on-dark relative z-10 bg-abyss px-[var(--gutter)] py-8 text-[0.88rem] leading-relaxed text-white/75 lg:pr-[calc(var(--gutter)+var(--rail-w))]">
+  <div class="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
+    <p class="max-w-[60ch]">
+      <span class="font-medium text-white">Alpagut İHA Takımı</span>, {contact.school}, {contact.parent.name}.
+      <br />{contact.address}
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      <li><a class="link text-white" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+      <li><a class="link text-white" href={`${base}gizlilik/`}>Gizlilik ve KVKK</a></li>
+      <li><a class="link text-white" href={contact.parent.url} rel="noopener">NİF AR-GE</a></li>
+    </ul>
+  </div>
+  <p class="mt-5 text-white/55">© 2026 Alpagut İHA Takımı. Çerez ve ziyaretçi takibi kullanılmaz.</p>
+</footer>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Sayfa bulunamadı | Alpagut İHA Takımı" description="Aradığınız sayfa bulunamadı." noindex>
+  <main id="icerik" class="grid min-h-[80svh] place-items-center bg-mist px-[var(--gutter)] py-24 text-center text-navy">
+    <div>
+      <Logo part="mark" class="mx-auto h-20 w-auto text-cobalt" />
+      <h1 class="display mt-8 text-[clamp(1.8rem,4vw,3rem)] leading-[1.1]">Bu sayfa rotada yok</h1>
+      <p class="mt-4 text-[1.05rem] text-ink">Adres değişmiş ya da yanlış yazılmış olabilir.</p>
+      <a href={base} class="btn btn-solid mt-8">Ana sayfaya dönün</a>
+    </div>
+  </main>
+</Base>

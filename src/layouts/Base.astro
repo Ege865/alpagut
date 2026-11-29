@@ -1,37 +1,55 @@
 ---
 import '../styles/global.css';
 import { img } from '../lib/img';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description: string;
+  /** keep error and legal pages out of search results */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(img('hero-plate.webp'), Astro.site);
 ---
 <!doctype html>
 <html lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CSP: filled in at build time with the hashes of this page's inline scripts (astro.config.mjs) -->
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="__CSP__" />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#f4f6f9" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alpagut İHA Takımı" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(img('hero-plate.webp'), Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
     <meta property="og:locale" content="tr_TR" />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <!-- one stylesheet per family: the Fontshare API trims later families to the first one's weight count -->
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500&display=swap" />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset={`${img('hero-plate-980.avif')} 980w, ${img('hero-plate.avif')} 1672w`} imagesizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw" fetchpriority="high" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Fonts from Fontshare, served from this site: no visitor data goes to a font CDN -->
+    <link rel="preload" as="font" type="font/woff2" href={`${base}fonts/general-sans-400.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${base}fonts/panchang-500.woff2`} crossorigin />
+    <style is:inline set:html={`
+      @font-face { font-family: "Panchang"; src: url("${base}fonts/panchang-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "General Sans"; src: url("${base}fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "General Sans"; src: url("${base}fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "General Sans"; src: url("${base}fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    `} />
+    <slot name="head" />
   </head>
   <body>
     <a
@@ -40,5 +58,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       >İçeriğe geç</a
     >
     <slot />
+    <Footer />
   </body>
 </html>

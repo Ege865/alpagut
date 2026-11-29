@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contact } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const updated = '29 Kasım 2026';
+---
+<Base title="Gizlilik ve KVKK Aydınlatma Metni | Alpagut İHA Takımı" description="Alpagut İHA Takımı web sitesinin kişisel veriler, çerezler ve iletişim konusundaki aydınlatma metni." noindex>
+  <main id="icerik" class="bg-mist px-[var(--gutter)] pb-24 pt-[120px] text-ink">
+    <article class="mx-auto max-w-[68ch] text-[1.02rem] leading-[1.7]">
+      <a href={base} class="link text-[0.95rem] text-cobalt">Ana sayfaya dön</a>
+      <h1 class="display mt-8 text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] text-navy">Gizlilik ve KVKK aydınlatma metni</h1>
+      <p class="mt-3 text-[0.92rem] text-steel">Son güncelleme: {updated}</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">Kim?</h2>
+      <p class="mt-3">Bu site, {contact.school} öğrencilerinden oluşan ve okulun Ar-Ge birimi {contact.parent.name}'ye bağlı çalışan Alpagut İHA Takımı'nın tanıtım sitesidir. İletişim: <a class="link text-cobalt" href={`mailto:${contact.email}`}>{contact.email}</a>, {contact.address}.</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">Sitede hangi veriler toplanıyor?</h2>
+      <p class="mt-3">Sitede form, üyelik, analiz aracı, reklam ya da çerez yoktur; tarayıcınızda hiçbir bilgi saklanmaz. Fontlar ve görseller bu sitenin kendi dosyalarından yüklenir, üçüncü taraf bir hizmete istek gönderilmez.</p>
+      <p class="mt-3">Site GitHub Pages (GitHub, Inc., ABD) üzerinde barınır. GitHub, hizmetin güvenliği için ziyaretçilerin IP adresi gibi teknik bağlantı kayıtlarını kendi gizlilik politikası çerçevesinde tutabilir. Bu kayıtlara takımın erişimi yoktur.</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">Bize e-posta gönderirseniz</h2>
+      <p class="mt-3">Sponsorluk ya da iletişim için yazdığınızda adınız, e-posta adresiniz, kurum bilginiz ve mesajınız elimize ulaşır. Bu bilgileri yalnızca size yanıt vermek ve sponsorluk ya da destek görüşmesini yürütmek için kullanırız; başka bir amaçla işlemez, üçüncü kişilerle paylaşmayız. Görüşme sona erdikten sonra gereksiz hâle gelen yazışmaları sileriz.</p>
+      <p class="mt-3">Bu veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 5/2-c (bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olma) ve 5/2-f (meşru menfaat) bentlerine dayanılarak işlenir.</p>
+      <p class="mt-3">E-posta hesabımız Google (Gmail) tarafından barındırıldığı için yazışmalar yurt dışındaki sunucularda tutulur. Bunu istemiyorsanız okulumuza telefonla (0224 451 93 44) ulaşabilirsiniz.</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">Takım üyeleri</h2>
+      <p class="mt-3">Takım üyelerimiz reşit değildir. Sitede öğrenci adı, fotoğrafı ya da iletişim bilgisi yayımlanmaz; ileride yayımlanırsa veli izni alınır.</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">Haklarınız</h2>
+      <p class="mt-3">KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme ve diğer haklarınızı kullanmak için <a class="link text-cobalt" href={`mailto:${contact.email}`}>{contact.email}</a> adresine yazabilirsiniz. Başvurunuz en geç 30 gün içinde yanıtlanır. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na başvurabilirsiniz.</p>
+
+      <h2 class="mt-10 text-[1.2rem] font-semibold text-navy">İçerik ve görseller</h2>
+      <p class="mt-3">Logo ve görseller Alpagut İHA Takımı'na aittir; izinsiz kullanılamaz. TEKNOFEST ve TÜBİTAK adları yalnızca katıldığımız yarışmayı belirtmek için geçer; bu kurumlarla resmî bir temsil ilişkimiz yoktur.</p>
+    </article>
+  </main>
+</Base>

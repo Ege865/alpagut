@@ -3,6 +3,9 @@
 
 export const contact = {
   email: 'alpagutiha@gmail.com',
+  school: 'Nilüfer Borsa İstanbul Fen Lisesi',
+  address: 'Odunluk Mah. Erdoğan Binyücel Cad. No:33, Nilüfer / Bursa',
+  parent: { name: 'NİF AR-GE', url: 'https://ege865.github.io/nifl-arge/' },
 };
 
 export const nav = [
