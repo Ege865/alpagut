@@ -8,28 +8,33 @@ export const contact = {
   parent: { name: 'NİF AR-GE', url: 'https://ege865.github.io/nifl-arge/' },
 };
 
+// Sayfa bölümleri (sağdaki ilerleme çizgisi de bunları kullanır)
 export const nav = [
   { href: '#hakkimizda', label: 'Hakkımızda' },
-  { href: '#ekip', label: 'Ekip' },
+  { href: '#ekip', label: 'Takımımız' },
   { href: '#destek', label: 'Sponsorluk' },
 ];
+// Üst menü: bölümler ve sayfa sonundaki iletişim bilgileri
+export const headerNav = [...nav, { href: '#iletisim', label: 'İletişim' }];
+
+export const teknofest = 'https://www.teknofest.org/tr/';
 
 export const sponsorMail = `mailto:${contact.email}?subject=${encodeURIComponent('Alpagut İHA sponsorluk')}`;
 
-// Hakkımızda (kaynak: DHA, 30 Ekim 2026; okul bilgisi)
+// Hakkımızda (kaynak: okul bilgisi ve takımın kendi tanıtım görseli)
 export const about = {
   intro:
     "Nilüfer Borsa İstanbul Fen Lisesi öğrencileriyiz. Okulumuzun Ar-Ge birimi NİF AR-GE'ye bağlı çalışıyoruz. 2026–2027 ilk sezonumuz; TEKNOFEST Liseler Arası İHA Yarışması'na sabit kanat kategorisinde katılıyoruz.",
   unit:
-    "Okul müdürümüz Mustafa Ersoy'un kurduğu NİF AR-GE; roket, su altı aracı, İHA, ekolojik okul ve TÜBİTAK projelerini tek çatı altında topluyor.",
-  aurora:
-    'Birimin Aurora Roket takımı TEKNOFEST 2026 Roket Yarışması’nda 1.629 takım arasında Türkiye birincisi oldu. Semrük roketi 3.350 metreye çıktı.',
-  road: [
-    { year: '2024', text: 'Aurora ilk yarışmasında 8. oldu' },
-    { year: '2025', text: 'Roket uçuşta düştü' },
-    { year: '2026', text: 'Türkiye birincisi' },
+    "Okul müdürümüz Mustafa Ersoy'un kurduğu ve danışman öğretmenimiz Aşır Çalışkan'ın yürüttüğü NİF AR-GE, okulumuzdaki araştırma ve teknoloji projelerini tek çatı altında topluyor. Alpagut bu çatının sabit kanatlı İHA takımı.",
+  goal:
+    'TEKNOFEST Liseler Arası İHA Yarışması’nda sabit kanat kategorisinin birinciliği. Bunun için sıkı çalışıyoruz.',
+  steps: [
+    { n: '01', title: 'Tasarla', text: 'Aracı çiziyor, hesaplarını yapıyor, raporlarını hazırlıyoruz.' },
+    { n: '02', title: 'Üret ve dene', text: 'Parçaları kendimiz üretiyor, deneme uçuşlarında sınıyoruz.' },
+    { n: '03', title: 'Yarış', text: 'TEKNOFEST’te sabit kanat kategorisinde uçuyoruz.' },
   ],
-  close: 'Biz de ilk yılımızdayız.',
+  close: 'Bu bizim ilk sezonumuz.',
 };
 
 // Takım rol dağılımı

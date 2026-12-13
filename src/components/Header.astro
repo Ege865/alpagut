@@ -1,37 +1,46 @@
 ---
 import Logo from './Logo.astro';
-import { sponsorMail, nav } from '../data/site';
+import { sponsorMail, headerNav, teknofest } from '../data/site';
 ---
 <header
   id="site-header"
   data-state="top"
-  class="group fixed inset-x-0 top-0 z-50 text-navy transition-[background-color,box-shadow] duration-500 data-[state=bar]:bg-mist/95 data-[state=bar]:shadow-[0_1px_0_rgb(11_42_111/0.12)] max-md:bg-mist/90 max-md:shadow-[0_1px_0_rgb(11_42_111/0.14)] max-md:backdrop-blur-md"
+  class="group fixed inset-x-0 top-0 z-50 text-navy transition-[background-color,box-shadow] duration-500 data-[state=bar]:bg-mist/92 data-[state=bar]:shadow-[0_1px_0_rgb(11_42_111/0.12)] data-[state=bar]:backdrop-blur-md max-lg:bg-mist/90 max-lg:shadow-[0_1px_0_rgb(11_42_111/0.14)] max-lg:backdrop-blur-md"
 >
-  <div class="flex h-[76px] items-center justify-between px-[var(--gutter)] transition-[height] duration-500 group-data-[state=bar]:h-[60px] max-md:!h-[64px]">
-    <a href="#ust" class="flex items-center gap-5 max-md:gap-3" aria-label="Alpagut, sayfa başı">
-      <Logo part="mark" class="h-7 w-auto text-cobalt opacity-0 transition-opacity duration-500 group-data-[state=bar]:opacity-100 max-md:h-9 max-md:opacity-100" />
-      <Logo part="word" tracking={110} class="h-[12px] w-auto text-cobalt md:hidden" />
-      <span class="label font-medium !tracking-[0.5em] text-navy max-md:hidden">Alpagut</span>
-      <span class="rule hidden w-[clamp(60px,12vw,190px)] lg:block" data-intro="rule"></span>
+  <div class="mx-[var(--gutter)] flex h-[96px] items-center justify-between gap-8 border-b border-navy/15 transition-[height,border-color] duration-500 group-data-[state=bar]:h-[66px] group-data-[state=bar]:border-transparent max-lg:!h-[64px] max-lg:border-transparent">
+    <a href="#ust" class="flex shrink-0 items-center gap-[clamp(12px,1.2vw,18px)]" aria-label="Alpagut, sayfa başı" data-head-item>
+      <Logo part="mark" class="h-[52px] w-auto text-cobalt transition-[height] duration-500 group-data-[state=bar]:h-9 max-lg:!h-9" />
+      <Logo part="word" class="h-[17px] w-auto text-cobalt transition-[height] duration-500 group-data-[state=bar]:h-[13px] max-lg:!h-[13px]" />
     </a>
 
-    <nav aria-label="Bölümler" class="max-md:hidden">
-      <ul class="flex items-center gap-[clamp(14px,2vw,34px)]">
-        <li aria-hidden="true"><span class="rule w-8" data-intro="rule"></span></li>
-        {nav.map((item) => (
-          <li>
-            <a href={item.href} class="label relative py-2 !tracking-[0.32em] text-navy transition-colors hover:text-cobalt" data-nav>
+    <nav aria-label="Bölümler" class="max-lg:hidden">
+      <ul class="flex items-center">
+        {headerNav.map((item, i) => (
+          <li class="flex items-center" data-head-item>
+            {i > 0 && <span class="mx-[clamp(14px,2.2vw,36px)] block h-6 w-px bg-navy/20" aria-hidden="true"></span>}
+            <a href={item.href} class="relative py-2 text-[1rem] font-medium text-ink transition-colors hover:text-cobalt" data-nav>
               {item.label}
             </a>
           </li>
         ))}
-        <li aria-hidden="true"><span class="rule w-8" data-intro="rule"></span></li>
       </ul>
     </nav>
 
+    <a
+      href={teknofest}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full border border-navy/70 px-6 text-[0.85rem] font-medium tracking-[0.04em] text-navy transition-colors hover:bg-white/60 max-lg:hidden"
+      data-head-item
+    >
+      TEKNOFEST
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" /></svg>
+      <span class="sr-only">(yeni sekmede açılır)</span>
+    </a>
+
     <button
       type="button"
-      class="-mr-2 inline-flex h-11 w-11 items-center justify-center text-navy md:hidden"
+      class="-mr-2 inline-flex h-11 w-11 items-center justify-center text-navy lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       data-menu-toggle
@@ -47,17 +56,20 @@ import { sponsorMail, nav } from '../data/site';
 
   <div
     id="mobile-menu"
-    class="fixed inset-x-0 top-[64px] bottom-0 hidden flex-col justify-between bg-mist px-[var(--gutter)] pb-10 pt-8 md:hidden"
+    class="fixed inset-x-0 top-[64px] bottom-0 hidden flex-col justify-between bg-mist px-[var(--gutter)] pb-10 pt-8 lg:hidden"
     data-menu
   >
     <ul class="flex flex-col">
-      {nav.map((item) => (
+      {headerNav.map((item) => (
         <li class="border-b border-navy/15">
           <a href={item.href} class="display block py-5 text-[1.6rem] text-navy" data-menu-link>{item.label}</a>
         </li>
       ))}
     </ul>
-    <a href={sponsorMail} class="btn btn-solid justify-center">Sponsorluk için yazın</a>
+    <div class="grid gap-3">
+      <a href={sponsorMail} class="btn btn-pill btn-solid justify-center">Sponsorluk için yazın</a>
+      <a href={teknofest} target="_blank" rel="noopener" class="btn btn-pill btn-outline justify-center">TEKNOFEST <span class="sr-only">(yeni sekmede açılır)</span></a>
+    </div>
   </div>
 </header>
 

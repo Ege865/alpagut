@@ -62,7 +62,7 @@ mm.add(
   {
     motion: '(prefers-reduced-motion: no-preference)',
     still: '(prefers-reduced-motion: reduce)',
-    wide: '(min-width: 768px)',
+    wide: '(min-width: 768px) and (min-aspect-ratio: 4/5)',
   },
   (ctx) => {
     const { motion, wide } = ctx.conditions as { motion: boolean; still: boolean; wide: boolean };
@@ -95,24 +95,25 @@ mm.add(
     const menuWatch = new MutationObserver(() => (toggle?.getAttribute('aria-expanded') === 'true' ? lenis.stop() : lenis.start()));
     if (toggle) menuWatch.observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
 
-    // Intro: one orchestrated moment, the emblem settling into its sky
+    // Intro: the sky opens, the emblem settles, the headline rises out of its mask
     const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     intro
-      .from('[data-plate-img]', { scale: 1.07, opacity: 0, duration: 2.2, transformOrigin: '60% 55%' }, 0)
-      .from('[data-hero-mark]', { opacity: 0, scale: 0.84, rotate: -16, duration: 1.8, transformOrigin: '50% 55%' }, 0.35)
-      .from('[data-hero-word]', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1.4, ease: 'expo.inOut' }, 0.7)
-      .from('[data-hero-word] path', { opacity: 0, y: 140, stagger: 0.06, duration: 1.1 }, 0.85)
-      .from('[data-intro="rule"]', { scaleX: 0, duration: 1.2, stagger: 0.08 }, 0.9)
-      .from('[data-hero-side] > :not(.rule)', { opacity: 0, y: 14, stagger: 0.08, duration: 1 }, 1.05)
-      .from('#site-header nav a, #site-header [data-menu-toggle]', { opacity: 0, y: -8, stagger: 0.05, duration: 0.9 }, 1.1)
-      .from('[data-hero-chevron]', { opacity: 0, y: -10, duration: 1 }, 1.4);
+      .from('[data-plate-img]', { scale: 1.06, opacity: 0, duration: 2.2, transformOrigin: '70% 45%' }, 0)
+      .from('[data-hero-mark]', { opacity: 0, scale: 0.84, rotate: -16, duration: 1.8, transformOrigin: '50% 55%' }, 0.45)
+      .from('[data-hero-word]', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1.4, ease: 'expo.inOut' }, 0.8)
+      .from('[data-hero-word] path', { opacity: 0, y: 140, stagger: 0.06, duration: 1.1 }, 0.95)
+      .from('#site-header [data-head-item], #site-header [data-menu-toggle]', { opacity: 0, y: -10, stagger: 0.05, duration: 0.9 }, 0.2)
+      .from('[data-intro="rule"]', { scaleX: 0, duration: 1.2 }, 0.35)
+      .from('.hero-title .hl-m', { yPercent: 112, stagger: 0.11, duration: 1.3 }, 0.4)
+      .from('[data-hero-fade]', { opacity: 0, y: 16, stagger: 0.09, duration: 1.1 }, 0.55)
+      .from('[data-hero-cue] > *', { opacity: 0, y: -10, stagger: 0.08, duration: 1 }, 1.3);
 
-    // Leaving the hero: the art sinks slower than the page and its text lifts away,
+    // Leaving the hero: the art sinks slower than the page and its words lift away,
     // so the hero dissolves into the mist instead of sliding off like a slide
     if (wide) {
       const leave = { trigger: '#ust', start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.hero-visual', { yPercent: 14, ease: 'none', scrollTrigger: leave });
-      gsap.to('[data-hero-side], [data-hero-chevron]', { y: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { ...leave, end: '55% top' } });
+      gsap.to('[data-hero-side], [data-hero-cue]', { y: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { ...leave, end: '55% top' } });
     }
 
     // The sky pans slowly from the phoenix down toward the mountain while the

@@ -56,6 +56,8 @@ const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 async function cleanPlate(file, rules, outName) {
   const { data, info } = await sharp(`${RAW}/${file}`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width, H = info.height;
+  // a soft copy of the photo: text shows up as pixels that differ from it
+  const soft = await sharp(`${RAW}/${file}`).removeAlpha().blur(9).raw().toBuffer();
   const mask = new Uint8Array(W * H);
   const boxes = {};
   for (const rule of rules) {
@@ -64,7 +66,7 @@ async function cleanPlate(file, rules, outName) {
     let bx0 = W, by0 = H, bx1 = 0, by1 = 0;
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const i = (y * W + x) * 3, r = data[i], g = data[i + 1], b = data[i + 2];
-      if (rule.test(r, g, b)) {
+      if (rule.all || rule.test(r, g, b, soft[i], soft[i + 1], soft[i + 2])) {
         mask[y * W + x] = 1;
         if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
       }
@@ -160,7 +162,25 @@ const ink = (limit) => (r, g, b) => lum(r, g, b) < limit;
 
 await traceLogo();
 
-const heroBoxes = await cleanPlate('hero-eagle.webp', [
+// Hero (2026-12): sky, mountains and the emblem; header, headline and buttons
+// were part of the mock-up and are set as real page elements instead
+const darker = (t) => (r, g, b, R, G, B) => lum(R, G, B) - lum(r, g, b) > t;
+const darkerOrBluer = (t, u) => (r, g, b, R, G, B) => lum(R, G, B) - lum(r, g, b) > t || (b - r) - (B - R) > u;
+const heroBoxes = await cleanPlate('hero-v2.webp', [
+  { id: 'mark', rect: [1030, 205, 1465, 582], test: saturatedBlue },
+  { rect: [1030, 205, 1465, 582], test: (r, g, b) => b - r > 70 && lum(r, g, b) < 200 },
+  { id: 'word', rect: [1010, 583, 1490, 645], test: saturatedBlue },
+  { rect: [1010, 583, 1490, 645], test: (r, g, b) => b - r > 60 && lum(r, g, b) < 210 },
+  { rect: [40, 18, 1640, 102], test: darkerOrBluer(9, 22) },   // header
+  { rect: [40, 104, 1640, 118], test: darker(3) },             // header hairline
+  { rect: [60, 228, 840, 600], test: darkerOrBluer(14, 28) },  // eyebrow, headline, intro
+  { rect: [50, 603, 358, 681], band: true, blur: 30, feather: 12 }, // solid button
+  { rect: [358, 608, 590, 676], test: darker(10) },            // outline button
+  { rect: [50, 818, 240, 898], test: darker(16) },             // scroll cue
+  { rect: [1464, 874, 1626, 891], band: true, blur: 20, feather: 8 }, // slide marks
+], 'hero-plate');
+
+const eagleBoxes = await cleanPlate('hero-eagle.webp', [
   { id: 'mark', rect: [600, 190, 1080, 560], test: saturatedBlue },
   { rect: [600, 190, 1080, 560], test: logoEdge },
   { id: 'word', rect: [550, 565, 1120, 625], test: saturatedBlue },
@@ -170,11 +190,26 @@ const heroBoxes = await cleanPlate('hero-eagle.webp', [
   { rect: [50, 455, 400, 552], test: ink(170) },     // left tagline
   { rect: [1606, 290, 1644, 650], test: ink(190) },  // right rail
   { rect: [812, 866, 864, 912], test: (r, g, b) => lum(r, g, b) > 150 }, // chevron (light on mist)
-], 'hero-plate');
+], 'eagle-plate'); // used by the promo video
 
 const skyBoxes = await cleanPlate('sky.webp', [
   { id: 'mark', rect: [700, 330, 960, 545], test: (r, g, b) => r < 60 && b - r > 60 },
   { id: 'word', rect: [590, 550, 1080, 605], test: (r, g, b) => b - r > 70 && lum(r, g, b) < 120 },
 ], 'sky-plate');
 
-await writeFile(`${OUT}/plates.json`, JSON.stringify({ hero: heroBoxes, sky: skyBoxes }, null, 2));
+await writeFile(`${OUT}/plates.json`, JSON.stringify({ hero: heroBoxes, eagle: eagleBoxes, sky: skyBoxes }, null, 2));
+
+/* ---------- 3. Share image: hero plate with the emblem back on it ---------- */
+{
+  const logo = JSON.parse(await (await import('node:fs/promises')).readFile(`${OUT}/logo.json`, 'utf8'));
+  const W = 1672, H = 941;
+  const place = (part, b) => {
+    const s = Math.min((b.w * W) / logo[part].w, (b.h * H) / logo[part].h);
+    const x = b.x * W + (b.w * W - logo[part].w * s) / 2, y = b.y * H + (b.h * H - logo[part].h * s) / 2;
+    return `<path fill="#003CB3" fill-rule="evenodd" transform="translate(${x} ${y}) scale(${s})" d="${logo[part].d}"/>`;
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${place('mark', heroBoxes.mark)}${place('word', heroBoxes.word)}</svg>`;
+  const flat = await sharp(`${PUB}/hero-plate.webp`).composite([{ input: Buffer.from(svg) }]).png().toBuffer();
+  await sharp(flat).resize(1200, 675).jpeg({ quality: 84, mozjpeg: true }).toFile('public/og.jpg');
+  console.log('share image written');
+}

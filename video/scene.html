@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>Alpagut İHA, tanıtım videosu</title>
+<style>
+@font-face { font-family: Panchang; src: url(/public/fonts/panchang-500.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: Panchang; src: url(/public/fonts/panchang-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'General Sans'; src: url(/public/fonts/general-sans-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'General Sans'; src: url(/public/fonts/general-sans-500.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'General Sans'; src: url(/public/fonts/general-sans-600.woff2) format('woff2'); font-weight: 600; }
+
+:root {
+  --mist: #f4f6f9; --cobalt: #003cb3; --navy: #0b2a6f; --abyss: #061a4a;
+  --ink: #0e1b3d; --ice: #b9c9e6;
+  --gx: 150px;
+}
+html, body { margin: 0; background: #000; }
+#stage {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--mist); color: var(--ink);
+  font-family: 'General Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.layer { position: absolute; inset: 0; }
+.hide { visibility: hidden; }
+
+/* plates */
+.plate { position: absolute; left: 0; top: -0.6px; width: 1920px; height: 1081.2px; will-change: transform; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.logo-part { position: absolute; color: var(--cobalt); }
+.logo-part svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.logo-part path { transform-box: fill-box; transform-origin: 50% 100%; }
+
+#sky { overflow: hidden; }
+#sky .plate { left: -120px; top: -60px; width: 2160px; height: 1216px; }
+.scrim {
+  background:
+    linear-gradient(100deg, rgb(6 26 74 / 0.88) 0%, rgb(6 26 74 / 0.72) 38%, rgb(6 26 74 / 0.3) 68%, rgb(6 26 74 / 0.12) 100%),
+    linear-gradient(180deg, rgb(6 26 74 / 0.25), rgb(6 26 74 / 0) 40%);
+}
+.hero-fog { top: auto; height: 26%; background: linear-gradient(180deg, rgb(244 246 249 / 0) 0%, rgb(244 246 249 / 0.6) 58%, var(--mist) 100%); }
+.left-mist { background: linear-gradient(90deg, rgb(244 246 249 / 0.95) 0%, rgb(244 246 249 / 0.86) 34%, rgb(244 246 249 / 0.4) 58%, rgb(244 246 249 / 0) 78%); }
+.mist-full { background: var(--mist); }
+.mist-wipe {
+  position: absolute; left: -10%; width: 120%; height: 3000px; top: 0;
+  background: linear-gradient(180deg,
+    rgb(244 246 249 / 0) 0%, rgb(244 246 249 / 0.55) 12%, var(--mist) 25%,
+    var(--mist) 75%, rgb(244 246 249 / 0.55) 88%, rgb(244 246 249 / 0) 100%);
+  will-change: transform;
+}
+
+/* type */
+.label { font-weight: 500; font-size: 18px; letter-spacing: 0.42em; text-transform: uppercase; line-height: 1.6; }
+.display { font-family: Panchang, 'General Sans', sans-serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.06; margin: 0; }
+.line { display: block; overflow: hidden; padding: 0.04em 0 0.12em; margin: -0.04em 0 -0.12em; }
+.line > span { display: block; will-change: transform; }
+.rule { display: block; height: 1px; background: currentColor; opacity: 0.55; transform-origin: left center; }
+.bar { display: block; width: 64px; height: 5px; border-radius: 99px; background: var(--cobalt); transform-origin: left center; }
+.body { font-size: 28px; line-height: 1.6; margin: 0; }
+
+.block { position: absolute; left: var(--gx); }
+.on-dark { color: #fff; }
+.on-dark .label { color: var(--ice); }
+
+/* S1 + S7 hero strip */
+.hero-strip { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; color: var(--navy); }
+.hero-strip .label { font-size: 17px; letter-spacing: 0.5em; }
+.contact { font-size: 30px; font-weight: 500; letter-spacing: 0.01em; margin-top: 14px; color: var(--navy); }
+.contact .sep { display: inline-block; width: 6px; height: 6px; border-radius: 99px; background: var(--cobalt); margin: 0 26px; vertical-align: middle; transform: translateY(-2px); }
+
+/* S2 hero headline, as on the site */
+.hero-title { font-family: Panchang, sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+.hero-title .line { padding-right: 0.2em; margin-right: -0.2em; }
+.hero-title .line > span > span { display: inline-block; transform: skewX(-11deg); transform-origin: 0 100%; }
+.eyebrow { display: flex; align-items: center; gap: 26px; color: #46557a; }
+.eyebrow .rule { width: 110px; color: var(--navy); }
+
+/* S4 season steps */
+.steps { position: absolute; left: var(--gx); right: var(--gx); top: 600px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 64px; }
+.steps .n { font-family: Panchang, sans-serif; font-weight: 500; font-size: 80px; line-height: 1; color: var(--ice); }
+.steps .rule { margin: 24px 0 20px; opacity: 0.4; }
+.steps h4 { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.25; color: #fff; }
+.steps p { margin: 8px 0 0; font-size: 25px; line-height: 1.45; color: rgb(255 255 255 / 0.85); }
+
+/* S5 roles */
+.roles { position: absolute; left: 860px; right: var(--gx); top: 150px; }
+.role { position: relative; display: grid; grid-template-columns: 92px 1fr; padding: 26px 0 28px; }
+.role .rule { position: absolute; left: 0; right: 0; top: 0; opacity: 0.3; }
+.role .n { font-family: Panchang, sans-serif; font-size: 24px; line-height: 1.5; color: var(--ice); }
+.role h3 { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.25; }
+.role p { grid-column: 2; margin: 8px 0 0; font-size: 25px; line-height: 1.5; color: rgb(255 255 255 / 0.82); }
+
+/* S6 support */
+.support { position: absolute; left: var(--gx); top: 640px; display: grid; grid-template-columns: repeat(3, 400px); column-gap: 64px; color: var(--ink); }
+.support .rule { color: var(--navy); opacity: 0.3; margin-bottom: 22px; }
+.support .label { color: var(--cobalt); font-size: 17px; }
+.support p { margin: 10px 0 0; font-size: 23px; line-height: 1.55; color: rgb(14 27 61 / 0.86); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- sky (S3 to S5) -->
+  <div id="sky" class="layer hide">
+    <div class="plate" id="skyPlate"><img src="/public/img/sky-plate.webp" alt="" /></div>
+    <div class="layer scrim"></div>
+  </div>
+
+  <!-- hero plate (S1, S2, S6, S7) -->
+  <div id="hero" class="layer">
+    <div class="plate" id="heroPlate">
+      <img src="/public/img/hero-plate.webp" alt="" />
+      <div class="logo-part" id="mark"></div>
+      <div class="logo-part" id="word"></div>
+    </div>
+    <div class="layer hero-fog" id="heroFog"></div>
+    <div class="layer left-mist" id="leftMist"></div>
+  </div>
+
+  <!-- S1 / S7 strip -->
+  <div class="hero-strip" id="strip1">
+    <div class="label">Nilüfer Borsa İstanbul Fen Lisesi</div>
+  </div>
+  <div class="block" id="strip7" style="top: 400px; color: var(--navy);">
+    <div class="eyebrow"><span class="rule"></span><span class="label">Sponsorluk ve iletişim</span></div>
+    <div class="display" style="font-size: 50px; margin-top: 34px; color: var(--cobalt);">alpagutiha@gmail.com</div>
+    <div class="contact" style="font-size: 32px; margin-top: 22px;">ege865.github.io/alpagut</div>
+    <div class="label" style="margin-top: 40px; color: #46557a; font-size: 16px;">NİF AR-GE · Nilüfer Borsa İstanbul Fen Lisesi</div>
+  </div>
+
+  <!-- S2 -->
+  <div class="block" id="s2" style="top: 318px;">
+    <div class="eyebrow"><span class="rule"></span><span class="label">NİF AR-GE <span style="opacity: .6; margin: 0 10px">|</span> Alpagut</span></div>
+    <h1 class="hero-title" style="margin-top: 30px;">
+      <span class="line"><span><span style="color: #07163a">Geleceğin</span></span></span>
+      <span class="line"><span><span style="color: var(--cobalt)">Kanatlarında</span></span></span>
+    </h1>
+    <p class="body" style="margin-top: 34px; max-width: 760px; color: rgb(14 27 61 / 0.8);"><span style="font-weight: 500; color: var(--ink)">TEKNOFEST Liseler Arası İnsansız Hava Aracı</span> Yarışması'nda daha yükseğe uçmak için çalışıyoruz.</p>
+  </div>
+
+  <!-- S3 -->
+  <div class="block on-dark" id="s3" style="top: 250px;">
+    <div class="label">Hakkımızda</div>
+    <span class="rule" style="width: 120px; margin-top: 18px;"></span>
+    <h2 class="display" style="font-size: 78px; margin-top: 40px;">
+      <span class="line"><span>Nilüfer Borsa</span></span>
+      <span class="line"><span>İstanbul Fen Lisesi</span></span>
+      <span class="line"><span>öğrencileriyiz.</span></span>
+    </h2>
+    <p class="body" style="margin-top: 44px; max-width: 900px; color: rgb(255 255 255 / 0.88);">Okulumuzun Ar-Ge birimi NİF AR-GE'ye bağlı çalışıyoruz. 2026–2027 ilk sezonumuz: TEKNOFEST Liseler Arası İHA Yarışması'na sabit kanat kategorisinde katılıyoruz.</p>
+  </div>
+
+  <!-- S4 -->
+  <div class="layer on-dark" id="s4">
+    <div class="block" style="top: 140px;">
+      <div class="label">NİF AR-GE</div>
+      <span class="rule" style="width: 120px; margin-top: 18px;"></span>
+      <p class="body" style="margin-top: 30px; max-width: 1180px; color: rgb(255 255 255 / 0.88);">Okul müdürümüz Mustafa Ersoy'un kurduğu ve danışman öğretmenimiz Aşır Çalışkan'ın yürüttüğü NİF AR-GE'nin sabit kanatlı İHA takımıyız.</p>
+      <h2 class="display" style="font-size: 64px; margin-top: 52px;">
+        <span class="line"><span>Hedefimiz: sabit kanat</span></span>
+        <span class="line"><span>kategorisinde birincilik.</span></span>
+      </h2>
+    </div>
+    <div class="steps">
+      <div><div class="n">01</div><span class="rule"></span><h4>Tasarla</h4><p>Aracı çiziyor, hesaplarını yapıyor, raporlarını hazırlıyoruz.</p></div>
+      <div><div class="n">02</div><span class="rule"></span><h4>Üret ve dene</h4><p>Parçaları kendimiz üretiyor, deneme uçuşlarında sınıyoruz.</p></div>
+      <div><div class="n">03</div><span class="rule"></span><h4>Yarış</h4><p>TEKNOFEST'te sabit kanat kategorisinde uçuyoruz.</p></div>
+    </div>
+    <div class="block" style="top: 920px;">
+      <h3 class="display" style="font-size: 52px;"><span class="line"><span>Bu bizim ilk sezonumuz.</span></span></h3>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="layer on-dark" id="s5">
+    <div class="block" style="top: 160px;">
+      <div class="label">Takımımız</div>
+      <span class="rule" style="width: 120px; margin-top: 18px;"></span>
+      <h2 class="display" style="font-size: 80px; margin-top: 40px;">
+        <span class="line"><span>Takım</span></span>
+        <span class="line"><span>rol dağılımı</span></span>
+      </h2>
+      <p class="body" style="margin-top: 36px; max-width: 560px; color: rgb(255 255 255 / 0.8);">Mekanik, yazılım, elektronik ve tasarım: beş görev, tek uçak.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><span class="rule"></span><span class="n">01</span><h3>Tasarımcılar</h3><p>Aracın şeklini ve ölçülerini Fusion 360'ta çizer.</p></div>
+      <div class="role"><span class="rule"></span><span class="n">02</span><h3>Üretim ekibi</h3><p>Parçaları üretir, birleştirir, hasarları onarır.</p></div>
+      <div class="role"><span class="rule"></span><span class="n">03</span><h3>Elektronik ekibi</h3><p>Motor, pil, kablo ve kumanda bağlantısını kurar.</p></div>
+      <div class="role"><span class="rule"></span><span class="n">04</span><h3>Yazılım ekibi</h3><p>Otonom uçuşu ve kamerayla hedef bulmayı yazar.</p></div>
+      <div class="role"><span class="rule"></span><span class="n">05</span><h3>Pilot</h3><p>Aracı uçurur, gerekirse kumandayı devralır.</p></div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="layer" id="s6">
+    <div class="block" style="top: 250px; color: var(--navy);">
+      <div class="label" style="color: var(--cobalt)">Sponsorluk</div>
+      <h2 class="display" style="font-size: 104px; margin-top: 30px;">
+        <span class="line"><span>Uçağı birlikte</span></span>
+        <span class="line"><span>kaldıralım.</span></span>
+      </h2>
+    </div>
+    <div class="support">
+      <div><span class="rule"></span><div class="label">Malzeme</div><p>Gövde ve kanat malzemesi, motor, batarya, uçuş kontrolcüsü.</p></div>
+      <div><span class="rule"></span><div class="label">Test</div><p>Kırılan parçaların yedeği, ek batarya, test alanına ulaşım.</p></div>
+      <div><span class="rule"></span><div class="label">Hizmet</div><p>Lazer kesim, 3B baskı, kompozit işçiliği ya da test alanı.</p></div>
+    </div>
+  </div>
+
+  <div class="layer mist-full" id="mistFull"></div>
+  <div class="mist-wipe" id="wipeA"></div>
+  <div class="mist-wipe" id="wipeB"></div>
+</div>
+
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+(async () => {
+  const [logo, plates] = await Promise.all([
+    fetch('/src/assets/brand/logo.json').then((r) => r.json()),
+    fetch('/src/assets/brand/plates.json').then((r) => r.json()),
+  ]);
+
+  // same letter split as src/components/Logo.astro
+  function letters(d) {
+    const subs = d.split(/(?=M )/).map((s) => s.trim()).filter(Boolean);
+    const boxes = subs.map((s) => {
+      const nums = s.match(/-?\d+(\.\d+)?/g).map(Number);
+      const xs = nums.filter((_, i) => i % 2 === 0);
+      return { s, min: Math.min(...xs), max: Math.max(...xs) };
+    });
+    const groups = [];
+    for (const b of boxes.sort((a, z) => (z.max - z.min) - (a.max - a.min))) {
+      const host = groups.find((g) => b.min >= g.min - 1 && b.max <= g.max + 1);
+      if (host) host.parts.push(b.s);
+      else groups.push({ min: b.min, max: b.max, parts: [b.s] });
+    }
+    return groups.sort((a, z) => a.min - z.min).map((g) => g.parts.join(' '));
+  }
+  const svg = (part, paths) =>
+    `<svg viewBox="0 0 ${logo[part].w} ${logo[part].h}">${paths.map((d) => `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`).join('')}</svg>`;
+  const place = (el, b) => Object.assign(el.style, { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' });
+  const mark = document.getElementById('mark');
+  const word = document.getElementById('word');
+  mark.innerHTML = svg('mark', [logo.mark.d]);
+  word.innerHTML = svg('word', letters(logo.word.d));
+  place(mark, plates.hero.mark);
+  place(word, plates.hero.word);
+
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode()));
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const lines = (root) => $$(root + ' .line > span');
+
+  gsap.ticker.lagSmoothing(0);
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: 1.2 } });
+  const swap = (t, show, hide) => {
+    tl.set(show, { visibility: 'visible' }, t);
+    tl.set(hide, { visibility: 'hidden' }, t);
+  };
+  // mist band travelling up; fully covers the frame at start + 0.9
+  const wipe = (el, t) => tl.fromTo(el, { y: 1080 }, { y: -3000, duration: 1.8, ease: 'power2.inOut' }, t);
+
+  // initial state
+  gsap.set(['#s2', '#s3', '#s4', '#s5', '#s6', '#strip7'], { autoAlpha: 0 });
+  gsap.set('#leftMist', { autoAlpha: 0 });
+  gsap.set(['#wipeA', '#wipeB'], { y: 1080 });
+  const wordPaths = $$('#word path');
+
+  /* S1 · 0–5.4  mountains, the emblem settles */
+  tl.fromTo('#heroPlate', { scale: 1.1, transformOrigin: '70% 45%' }, { scale: 1, duration: 12.3, ease: 'power1.out' }, 0);
+  tl.to('#mistFull', { autoAlpha: 0, duration: 2.4, ease: 'power2.inOut' }, 0.15);
+  tl.fromTo('#mark', { autoAlpha: 0, scale: 0.86, rotate: -14, filter: 'blur(14px)' }, { autoAlpha: 1, scale: 1, rotate: 0, filter: 'blur(0px)', duration: 1.9 }, 1.0);
+  tl.fromTo(wordPaths, { autoAlpha: 0, yPercent: 70 }, { autoAlpha: 1, yPercent: 0, duration: 1, stagger: 0.07 }, 1.9);
+  tl.fromTo('#strip1', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 2.9);
+  tl.to('#strip1', { autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, 5.0);
+
+  /* S2 · 5.4–12.3  the site's hero: headline beside the emblem */
+  tl.set('#s2', { autoAlpha: 1 }, 5.4);
+  tl.from('#s2 .eyebrow .rule', { scaleX: 0, duration: 1.2 }, 5.5);
+  tl.from('#s2 .eyebrow .label', { autoAlpha: 0, x: -16 }, 5.7);
+  tl.from(lines('#s2'), { yPercent: 112, stagger: 0.12, duration: 1.3 }, 5.8);
+  tl.from('#s2 .body', { autoAlpha: 0, y: 22 }, 6.8);
+  tl.to('#s2', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' }, 11.6);
+
+  /* wipe A · 12.3, covered at 13.2 */
+  wipe('#wipeA', 12.3);
+  swap(13.2, '#sky', '#hero');
+  tl.fromTo('#skyPlate', { y: 40, scale: 1.08 }, { y: -110, scale: 1, duration: 27, ease: 'none' }, 13.2);
+
+  /* S3 · 13.2–20.6  about */
+  tl.set('#s3', { autoAlpha: 1 }, 13.6);
+  tl.from('#s3 .label', { autoAlpha: 0, x: -20 }, 13.7);
+  tl.from('#s3 .rule', { scaleX: 0 }, 13.8);
+  tl.from(lines('#s3'), { yPercent: 112, stagger: 0.12, duration: 1.3 }, 13.9);
+  tl.from('#s3 .body', { autoAlpha: 0, y: 22 }, 15.0);
+  tl.to('#s3', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' }, 19.9);
+
+  /* S4 · 20.6–28.2  NİF AR-GE, our goal, the season */
+  tl.set('#s4', { autoAlpha: 1 }, 20.6);
+  tl.from('#s4 .label', { autoAlpha: 0, x: -20 }, 20.7);
+  tl.from('#s4 .block .rule', { scaleX: 0 }, 20.8);
+  tl.from('#s4 .body', { autoAlpha: 0, y: 22 }, 20.9);
+  tl.from(lines('#s4 .block:first-child'), { yPercent: 112, stagger: 0.12, duration: 1.3 }, 21.5);
+  $$('#s4 .steps > div').forEach((col, i) => {
+    const t = 22.7 + i * 0.75;
+    tl.from(col.querySelector('.n'), { autoAlpha: 0, y: 40 }, t);
+    tl.from(col.querySelector('.rule'), { scaleX: 0, duration: 1.4 }, t + 0.1);
+    tl.from(col.querySelectorAll('h4, p'), { autoAlpha: 0, y: 16, stagger: 0.08 }, t + 0.3);
+  });
+  tl.from(lines('#s4 .block:last-child'), { yPercent: 112, duration: 1.3 }, 25.6);
+  tl.to('#s4', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' }, 27.5);
+
+  /* S5 · 28.2–39.4  roles */
+  tl.set('#s5', { autoAlpha: 1 }, 28.2);
+  tl.from('#s5 .label', { autoAlpha: 0, x: -20 }, 28.3);
+  tl.from('#s5 .block .rule', { scaleX: 0 }, 28.4);
+  tl.from(lines('#s5'), { yPercent: 112, stagger: 0.12, duration: 1.3 }, 28.5);
+  tl.from('#s5 .body', { autoAlpha: 0, y: 22 }, 29.4);
+  $$('#s5 .role').forEach((row, i) => {
+    const t = 29.6 + i * 1.35;
+    tl.from(row.querySelector('.rule'), { scaleX: 0, duration: 1.4 }, t);
+    tl.from(row.querySelectorAll('.n, h3'), { autoAlpha: 0, y: 24, stagger: 0.06 }, t + 0.1);
+    tl.from(row.querySelector('p'), { autoAlpha: 0, y: 16 }, t + 0.3);
+  });
+  tl.to('#s5', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' }, 38.8);
+
+  /* wipe B · 39.3, covered at 40.2 */
+  wipe('#wipeB', 39.3);
+  swap(40.2, '#hero', '#sky');
+  tl.set('#heroPlate', { transformOrigin: '50% 50%', scale: 1.06 }, 40.2);
+  tl.set(['#mark', ...wordPaths], { autoAlpha: 0 }, 40.2);
+  tl.set('#leftMist', { autoAlpha: 1 }, 40.2);
+  tl.to('#heroPlate', { scale: 1, duration: 9, ease: 'power1.out' }, 40.2);
+
+  /* S6 · 40.2–46.6  sponsorship */
+  tl.set('#s6', { autoAlpha: 1 }, 40.5);
+  tl.from('#s6 .block .label', { autoAlpha: 0, x: -20 }, 40.6);
+  tl.from(lines('#s6'), { yPercent: 112, stagger: 0.12, duration: 1.3 }, 40.8);
+  $$('#s6 .support > div').forEach((col, i) => {
+    const t = 42 + i * 0.45;
+    tl.from(col.querySelector('.rule'), { scaleX: 0, duration: 1.4 }, t);
+    tl.from(col.querySelectorAll('.label, p'), { autoAlpha: 0, y: 18, stagger: 0.08 }, t + 0.1);
+  });
+  tl.to('#s6', { autoAlpha: 0, y: -24, duration: 0.7, ease: 'power2.in' }, 46.0);
+
+  /* S7 · 46.6–53  logo, contact */
+  tl.to('#leftMist', { autoAlpha: 0, duration: 1.4, ease: 'power1.inOut' }, 46.3);
+  tl.fromTo('#mark', { autoAlpha: 0, scale: 0.94, y: 20, filter: 'blur(12px)' }, { autoAlpha: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 1.8, immediateRender: false }, 46.9);
+  tl.fromTo(wordPaths, { autoAlpha: 0, yPercent: 70 }, { autoAlpha: 1, yPercent: 0, duration: 1, stagger: 0.06, immediateRender: false }, 47.6);
+  tl.fromTo('#strip7', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 48.5);
+  tl.to('#mistFull', { autoAlpha: 1, duration: 1.2, ease: 'power2.inOut' }, 51.8);
+
+  window.__duration = 53;
+  window.__seek = (t) => { tl.seek(t, false); };
+  window.__tl = tl;
+  window.__ready = true;
+  if (location.hash === '#play') tl.play();
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Rail from '../components/Rail.astro';
 import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
 import plates from '../assets/brand/plates.json';
 import { img } from '../lib/img';
 import { contact, sponsorMail, about, roles, support } from '../data/site';
@@ -21,62 +22,60 @@ const two = (n: number) => String(n).padStart(2, '0');
   <Rail />
 
   <main id="icerik">
-    <!-- 1. Hero: the team's key visual, rebuilt in layers -->
-    <section id="ust" class="relative h-[100svh] min-h-[620px] overflow-hidden bg-mist max-md:h-auto max-md:min-h-0" aria-labelledby="hero-title">
-      <div class="hero-visual absolute inset-0 overflow-hidden max-md:relative max-md:mt-[64px] max-md:h-[min(93vw,600px)]">
-      <div class="plate" data-plate>
-        <picture>
-          <source type="image/avif" srcset={`${img('hero-plate-980.avif')} 980w, ${img('hero-plate.avif')} 1672w`} sizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw" />
-          <img
-            src={img('hero-plate.webp')}
-            srcset={`${img('hero-plate-980.webp')} 980w, ${img('hero-plate.webp')} 1672w`}
-            sizes="(max-width: 767px) 165vw, (max-aspect-ratio: 4/5) 290vw, 100vw"
-            width="1672" height="941"
-            alt="Kanatlarını açmış bir kartal ve sisin içinden yükselen karlı dağ"
-            fetchpriority="high"
-            decoding="async"
-            data-plate-img
-          />
-        </picture>
-        <h1 id="hero-title" class="contents">
+    <!-- 1. Hero: sky and emblem from the team's key visual; headline, buttons
+         and the logo are real page elements laid over the cleaned plate -->
+    <section id="ust" class="relative h-[100svh] min-h-[640px] overflow-hidden bg-mist stack:h-auto stack:min-h-0" aria-labelledby="hero-title">
+      <div class="hero-visual absolute inset-0 overflow-hidden stack:relative stack:mt-[64px] stack:h-[var(--stack-h)]">
+        <div class="plate" data-plate>
+          <picture>
+            <source type="image/avif" srcset={`${img('hero-plate-980.avif')} 980w, ${img('hero-plate.avif')} 1672w`} sizes="(max-width: 767px) 232vw, (max-aspect-ratio: 4/5) 200vw, max(100vw, 178svh)" />
+            <img
+              src={img('hero-plate.webp')}
+              srcset={`${img('hero-plate-980.webp')} 980w, ${img('hero-plate.webp')} 1672w`}
+              sizes="(max-width: 767px) 232vw, (max-aspect-ratio: 4/5) 200vw, max(100vw, 178svh)"
+              width="1672" height="941"
+              alt="Sisin içinden yükselen karlı dağlar ve gün doğumunda açık gökyüzü"
+              fetchpriority="high"
+              decoding="async"
+              data-plate-img
+            />
+          </picture>
           <span class="absolute text-cobalt" style={box(plates.hero.mark)} data-hero-mark>
             <Logo part="mark" class="h-full w-full" />
           </span>
           <span class="absolute text-cobalt" style={box(plates.hero.word)} data-hero-word>
             <Logo part="word" class="h-full w-full" title="Alpagut" />
           </span>
-        </h1>
-      </div>
-      </div>
-
-      <div class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 h-[22%] max-md:hidden" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-0 px-[var(--gutter)] max-md:pointer-events-auto max-md:static">
-        <a
-          href="#hakkimizda"
-          class="pointer-events-auto absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center text-navy max-md:hidden"
-          aria-label="Aşağı kaydır, bizi tanıyın"
-          data-hero-chevron
-        >
-          <svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M3 3 L15 13 L27 3 M3 12 L15 22 L27 12" />
-          </svg>
-        </a>
-
-        <div class="pointer-events-auto absolute left-[var(--gutter)] top-[47%] max-w-[22rem] -translate-y-1/2 text-navy max-md:relative max-md:left-0 max-md:top-0 max-md:z-10 max-md:-mt-9 max-md:max-w-[34rem] max-md:translate-y-0 max-md:pb-14" data-hero-side>
-          <p class="label !text-[0.8rem] !tracking-[0.5em] text-navy max-md:font-display max-md:!text-[clamp(1.9rem,8.6vw,2.7rem)] max-md:!tracking-[-0.01em] max-md:normal-case max-md:leading-[1.06]">
-            Birlikte<br />daha güçlüyüz
-          </p>
-          <span class="rule mt-5 w-24 max-md:mt-6 max-md:h-[3px] max-md:w-12 max-md:rounded-full max-md:bg-cobalt max-md:opacity-100" data-intro="rule"></span>
-          <p class="mt-6 text-[0.95rem] leading-relaxed text-ink/85 max-md:text-[1.05rem] max-md:leading-[1.65] max-md:text-ink">
-            Nilüfer Borsa İstanbul Fen Lisesi'nin sabit kanatlı İHA takımı. NİF AR-GE çatısı altında TEKNOFEST'e hazırlanıyoruz.
-          </p>
-          <div class="mt-5 max-md:mt-8 max-md:grid max-md:grid-cols-2 max-md:gap-3">
-            <a href="#destek" class="link inline-block text-[0.95rem] font-medium text-cobalt max-md:flex max-md:min-h-12 max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:bg-cobalt max-md:px-4 max-md:text-[1rem] max-md:text-white max-md:no-underline">Sponsor olun</a>
-            <a href="#hakkimizda" class="hidden max-md:flex max-md:min-h-12 max-md:items-center max-md:justify-center max-md:rounded-2xl max-md:border max-md:border-navy/35 max-md:px-4 max-md:text-[1rem] max-md:font-medium max-md:text-navy">Bizi tanıyın</a>
-          </div>
         </div>
       </div>
-      <span class="absolute bottom-0 left-0 h-px w-px" data-hero-sentinel></span>
+
+      <div class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 h-[20%] stack:hidden" aria-hidden="true"></div>
+
+      <div class="hero-copy absolute left-[var(--gutter)] top-[53%] w-[min(50vw,820px)] -translate-y-1/2 stack:static stack:w-auto stack:translate-y-0 stack:px-[var(--gutter)] stack:pb-14 stack:pt-2" data-hero-side>
+        <p class="hero-eyebrow flex items-center gap-[clamp(14px,1.6vw,26px)] text-steel">
+          <span class="rule w-[clamp(40px,6vw,96px)] text-navy" data-intro="rule"></span>
+          <span class="label !tracking-[0.36em]" data-hero-fade>NİF AR-GE <span class="mx-2 opacity-60" aria-hidden="true">|</span> Alpagut</span>
+        </p>
+        <h1 id="hero-title" class="hero-title mt-[clamp(16px,2vw,30px)]">
+          <span class="hl"><span class="hl-m"><span class="hl-i text-ink">Geleceğin</span></span></span>{' '}
+          <span class="hl"><span class="hl-m"><span class="hl-i text-cobalt">Kanatlarında</span></span></span>
+        </h1>
+        <p class="mt-[clamp(18px,2.2vw,34px)] max-w-[34rem] text-[clamp(1.02rem,1.3vw,1.28rem)] leading-[1.5] text-ink/80" data-hero-fade>
+          <span class="font-medium text-ink">TEKNOFEST Liseler Arası İnsansız Hava Aracı</span> Yarışması'nda daha yükseğe uçmak için çalışıyoruz.
+        </p>
+        <div class="mt-[clamp(26px,3.2vw,48px)] flex flex-wrap gap-4 stack:grid stack:grid-cols-1 stack:gap-3 sm:stack:grid-cols-2" data-hero-fade>
+          <a href="#hakkimizda" class="btn btn-pill btn-solid stack:justify-between">Takımımızı keşfet <Arrow /></a>
+          <a href="#destek" class="btn btn-pill btn-outline stack:justify-between">Sponsor olun <Arrow /></a>
+        </div>
+      </div>
+
+      <a href="#hakkimizda" class="hero-cue absolute bottom-[clamp(20px,4.5svh,48px)] left-[var(--gutter)] flex items-center gap-5 text-[0.95rem] font-medium text-navy stack:hidden" data-hero-cue>
+        <span class="block h-14 w-px bg-navy/70" aria-hidden="true"></span>
+        <span class="flex items-center gap-3">Aşağı kaydır
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" /></svg>
+        </span>
+      </a>
+      <span class="absolute left-0 top-[140px] h-px w-px" data-hero-sentinel></span>
     </section>
 
     <!-- 2–3. One sky for the roles and the sponsor call: the background stays,
@@ -111,17 +110,20 @@ const two = (n: number) => String(n).padStart(2, '0');
 
             <div class="mt-14 grid gap-x-10 gap-y-6 border-t border-white/25 pt-8 md:grid-cols-[14rem_1fr]" data-fade>
               <h3 class="text-[1.22rem] font-semibold leading-snug">NİF AR-GE</h3>
-              <div class="max-w-[52ch] text-[1.02rem] leading-[1.65] text-white/85">
-                <p>{about.unit}</p>
-                <p class="mt-4">{about.aurora}</p>
-              </div>
+              <p class="max-w-[52ch] text-[1.02rem] leading-[1.65] text-white/85">{about.unit}</p>
             </div>
 
-            <ol class="mt-10 grid border-t border-white/25 sm:grid-cols-3 md:ml-[calc(14rem+2.5rem)]" aria-label="Aurora Roket takımının yolu">
-              {about.road.map((r, i) => (
+            <div class="mt-10 grid gap-x-10 gap-y-6 border-t border-white/25 pt-8 md:grid-cols-[14rem_1fr]" data-fade>
+              <h3 class="text-[1.22rem] font-semibold leading-snug">Hedefimiz</h3>
+              <p class="max-w-[52ch] text-[1.02rem] leading-[1.65] text-white/85">{about.goal}</p>
+            </div>
+
+            <ol class="mt-10 grid border-t border-white/25 sm:grid-cols-3 md:ml-[calc(14rem+2.5rem)]" aria-label="Sezonun yolu">
+              {about.steps.map((s, i) => (
                 <li class:list={['py-5 sm:pr-6', i > 0 && 'max-sm:border-t max-sm:border-white/15 sm:border-l sm:border-white/15 sm:pl-6']} data-fade>
-                  <span class="display block text-[1.35rem] text-ice tabular-nums">{r.year}</span>
-                  <span class="mt-2 block text-[0.98rem] leading-[1.5] text-white/85">{r.text}</span>
+                  <span class="display block text-[1.35rem] text-ice tabular-nums" aria-hidden="true">{s.n}</span>
+                  <span class="mt-2 block text-[1.05rem] font-semibold text-white">{s.title}</span>
+                  <span class="mt-1 block text-[0.98rem] leading-[1.5] text-white/85">{s.text}</span>
                 </li>
               ))}
             </ol>

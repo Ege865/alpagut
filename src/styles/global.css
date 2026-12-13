@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* phones and portrait screens: the hero stacks (art on top, words below) */
+@custom-variant stack (@media not all and (min-width: 768px) and (min-aspect-ratio: 4/5));
+
 @theme {
   --color-mist: #f4f6f9;
   --color-haze: #e6ebf2;
@@ -13,6 +16,7 @@
   --color-ice: #b9c9e6;
 
   --font-display: "Panchang", "General Sans", system-ui, sans-serif;
+  --color-ink-deep: #07163a;
   --font-sans: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -99,42 +103,59 @@ a.link:hover { text-decoration-color: currentColor; }
 .btn-light:hover { background: var(--color-mist); }
 .btn-ghost-dark { color: #fff; border-color: rgb(255 255 255 / 0.55); }
 .btn-ghost-dark:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; }
+.btn-pill { border-radius: 999px; min-height: 54px; padding: 0.9rem 1.75rem; font-size: 1rem; letter-spacing: 0.01em; gap: 1.1rem; }
+.btn-outline { color: var(--color-navy); border-color: rgb(11 42 111 / 0.55); background: rgb(255 255 255 / 0.18); }
+.btn-outline:hover { background: rgb(255 255 255 / 0.6); border-color: var(--color-navy); }
+.btn-arrow { flex: none; transition: transform 0.35s var(--ease-out-expo); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* Hero headline: heavy Panchang, slanted like the key visual. Each line has
+   a mask (.hl), a part that moves (.hl-m) and the slanted text (.hl-i). */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.hl { display: block; overflow: hidden; padding: 0.08em 0.2em 0.12em 0; margin: -0.08em -0.2em -0.12em 0; }
+.hl-m { display: block; }
+.hl-i { display: inline-block; transform: skewX(-11deg); transform-origin: 0 100%; }
+.hero-title .text-ink { color: var(--color-ink-deep); }
 
 /* Four-point star from the key visual */
 .star { width: 14px; height: 22px; display: block; }
 
 }
 
-/* Hero plate: emulates object-fit: cover so overlays stay pinned to the art */
+/* Hero plate: emulates object-fit: cover so overlays stay pinned to the art.
+   Anchored at 85% across so the emblem (61–88% of the art) stays in view on
+   narrower screens. */
 .plate {
   position: absolute;
-  left: 50%;
+  left: 85%;
   top: 50%;
   width: max(100%, calc(100svh * 1.7768));
   aspect-ratio: 1672 / 941;
-  translate: -50% -50%;
+  translate: -85% -50%;
 }
 .plate > img, .plate > picture > img { width: 100%; height: 100%; display: block; }
-@media (max-width: 767.98px) {
+
+/* Stacked hero: the plate is scaled so the emblem fills the frame. --pw is the
+   art's width, --stack-h the frame's height; the emblem's centre (74.5% across,
+   45.5% down the art) lands in the middle of the frame. */
+#ust { --pw: 232vw; --stack-h: 100vw; }
+@media (min-width: 768px) and (max-aspect-ratio: 4/5) { #ust { --pw: 200vw; --stack-h: 82vw; } }
+@media not all and (min-width: 768px) and (min-aspect-ratio: 4/5) {
   .plate {
-    /* frame 31.5%–92% of the art: the logo and the eagle's head both stay in view */
-    width: 165vw;
-    left: 0;
-    top: auto;
-    bottom: 0;
-    translate: -31.5% 0;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 86%, transparent 100%);
+    width: var(--pw);
+    left: 50%;
+    top: calc(var(--stack-h) * 0.5 - var(--pw) * 0.5628 * 0.455);
+    translate: calc(var(--pw) * -0.745) 0;
   }
-}
-@media (min-width: 768px) and (max-aspect-ratio: 4/5) {
-  .plate {
-    width: 290vw;
-    top: auto;
-    bottom: 0;
-    translate: -50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  #ust .hero-visual {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
   }
 }
 

@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>encoder</title>
+<script type="module">
+import { Muxer, ArrayBufferTarget } from '/video/node_modules/mp4-muxer/build/mp4-muxer.mjs';
+
+let muxer, target, enc, fps, opts, encError = null;
+
+// Deterministic PRNG so every render has the same sound.
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+// Soft wind bed + a whoosh at each mist transition.
+async function windTrack(dur, whooshes) {
+  const sr = 48000;
+  const ctx = new OfflineAudioContext(2, Math.ceil(sr * dur), sr);
+  const r = rng(7);
+  const noise = (kind) => {
+    const b = ctx.createBuffer(2, Math.ceil(sr * dur), sr);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c); let last = 0;
+      for (let i = 0; i < d.length; i++) {
+        const w = r() * 2 - 1;
+        if (kind === 'brown') { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
+      }
+    }
+    const s = ctx.createBufferSource(); s.buffer = b; return s;
+  };
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0, 0);
+  master.gain.linearRampToValueAtTime(1, 3);
+  master.gain.setValueAtTime(1, dur - 2.2);
+  master.gain.linearRampToValueAtTime(0, dur - 0.1);
+  master.connect(ctx.destination);
+
+  // slow gusts
+  const gust = (g, base, depth, step) => {
+    g.gain.setValueAtTime(base, 0);
+    for (let t = step; t < dur; t += step) g.gain.linearRampToValueAtTime(base + depth * r(), t);
+  };
+  const low = noise('brown'), lp = ctx.createBiquadFilter(), lg = ctx.createGain();
+  lp.type = 'lowpass'; lp.frequency.value = 520;
+  gust(lg, 0.55, 0.45, 1.7);
+  low.connect(lp).connect(lg).connect(master);
+
+  const air = noise('white'), bp = ctx.createBiquadFilter(), ag = ctx.createGain();
+  bp.type = 'bandpass'; bp.Q.value = 0.6; bp.frequency.setValueAtTime(700, 0);
+  for (let t = 2.3; t < dur; t += 2.3) bp.frequency.linearRampToValueAtTime(500 + 900 * r(), t);
+  gust(ag, 0.025, 0.035, 2.1);
+  air.connect(bp).connect(ag).connect(master);
+
+  for (const at of whooshes) {
+    const w = noise('white'), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'bandpass'; f.Q.value = 0.9;
+    f.frequency.setValueAtTime(260, at - 0.9);
+    f.frequency.exponentialRampToValueAtTime(1700, at);
+    f.frequency.exponentialRampToValueAtTime(380, at + 1.1);
+    g.gain.setValueAtTime(0, 0);
+    g.gain.setValueAtTime(0, at - 0.9);
+    g.gain.linearRampToValueAtTime(0.16, at - 0.05);
+    g.gain.linearRampToValueAtTime(0, at + 1.1);
+    w.connect(f).connect(g).connect(master);
+    w.start(0);
+  }
+  low.start(0); air.start(0);
+  const buf = await ctx.startRendering();
+
+  // loudness: RMS about -25 dBFS, peaks below -3 dBFS
+  const ch = [buf.getChannelData(0), buf.getChannelData(1)];
+  let sum = 0, peak = 0;
+  for (const d of ch) for (let i = 0; i < d.length; i++) { sum += d[i] * d[i]; peak = Math.max(peak, Math.abs(d[i])); }
+  const rms = Math.sqrt(sum / (ch[0].length * 2));
+  const gain = Math.min(0.0562 / rms, 0.708 / peak);
+  for (const d of ch) for (let i = 0; i < d.length; i++) d[i] *= gain;
+  return { ch, sr, stats: { rmsDb: 20 * Math.log10(rms * gain), peakDb: 20 * Math.log10(peak * gain) } };
+}
+
+window.initEnc = async (o) => {
+  opts = o; fps = o.fps;
+  const vcfg = { codec: 'avc1.640028', width: o.w, height: o.h, bitrate: o.bitrate, framerate: fps, hardwareAcceleration: 'prefer-software', avc: { format: 'avc' }, latencyMode: 'quality' };
+  if (!(await VideoEncoder.isConfigSupported(vcfg)).supported) throw new Error('H.264 encoder unavailable');
+  const acfg = { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 };
+  opts.audio = o.audio && typeof AudioEncoder !== 'undefined' && (await AudioEncoder.isConfigSupported(acfg)).supported;
+  target = new ArrayBufferTarget();
+  muxer = new Muxer({
+    target,
+    video: { codec: 'avc', width: o.w, height: o.h, frameRate: fps },
+    audio: opts.audio ? { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 } : undefined,
+    fastStart: 'in-memory',
+    firstTimestampBehavior: 'offset',
+  });
+  enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => (encError = e) });
+  enc.configure(vcfg);
+  return { audio: opts.audio };
+};
+
+window.addFrame = async (b64, i) => {
+  if (encError) throw encError;
+  const blob = await (await fetch('data:image/jpeg;base64,' + b64)).blob();
+  const bmp = await createImageBitmap(blob);
+  const vf = new VideoFrame(bmp, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
+  enc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+  vf.close(); bmp.close();
+  while (enc.encodeQueueSize > 8) await new Promise((r) => enc.addEventListener('dequeue', r, { once: true }));
+};
+
+window.finish = async (name) => {
+  await enc.flush();
+  let stats = null;
+  if (opts.audio) {
+    const { ch, sr, stats: s } = await windTrack(opts.duration, opts.whooshes);
+    stats = s;
+    let aErr = null;
+    const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => (aErr = e) });
+    ae.configure({ codec: 'mp4a.40.2', sampleRate: sr, numberOfChannels: 2, bitrate: 192000 });
+    const N = 1024;
+    for (let off = 0; off < ch[0].length; off += N) {
+      const n = Math.min(N, ch[0].length - off);
+      const data = new Float32Array(n * 2);
+      data.set(ch[0].subarray(off, off + n), 0);
+      data.set(ch[1].subarray(off, off + n), n);
+      const ad = new AudioData({ format: 'f32-planar', sampleRate: sr, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((off * 1e6) / sr), data });
+      ae.encode(ad); ad.close();
+    }
+    await ae.flush();
+    if (aErr) throw aErr;
+  }
+  muxer.finalize();
+  const res = await fetch('/save?name=' + encodeURIComponent(name), { method: 'POST', body: target.buffer });
+  return { saved: await res.text(), bytes: target.buffer.byteLength, audio: stats };
+};
+window.__encReady = true;
+</script>

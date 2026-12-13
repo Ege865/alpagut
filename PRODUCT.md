@@ -44,7 +44,7 @@ A first-season team that is honest about being new: no results yet, but it has r
 
 - Name: ALPAGUT (Old Turkic: hero/warrior). Slogans on supplied visuals: "Birlikte daha güçlüyüz", "Daha yükseğe".
 - Logo: a blue phoenix/eagle wrapped in a crescent sweep, wordmark ALPAGUT with open A forms (no crossbar). Royal blue near #0A3FB0 on white.
-- Supplied imagery: eagle + snow mountains in blue duotone (1.webp), logo on white (2.webp), sky with clouds and mountain (3.webp).
+- Supplied imagery: eagle + snow mountains in blue duotone (1.webp), logo on white (2.webp), sky with clouds and mountain (3.webp), and the simplified hero mock-up with mountains at sunrise (hero-v2.webp, Dec 2026). Hero headline: "Geleceğin Kanatlarında".
 - Parent unit: NİF AR-GE (https://ege865.github.io/nifl-arge/).
 
 ## Evidence on Hand

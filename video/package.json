@@ -1,0 +1,13 @@
+{
+  "name": "alpagut-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "node render.mjs --serve"
+  },
+  "devDependencies": {
+    "mp4-muxer": "^5.2.2",
+    "puppeteer-core": "^26.1.0"
+  }
+}
